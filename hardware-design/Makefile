@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := all
-.PHONY: all clean tidy syllabus project slides exams homework final
+.PHONY: all clean tidy check syllabus project slides exams homework final
 .SECONDARY:
 
 MD2TEX   := scripts/md2tex/md2tex.py
@@ -42,6 +42,9 @@ homework: $(HW_PDFS)
 
 final:
 	cd final && $(MAKE)
+
+check:
+	@ python3 scripts/check.py
 
 $(VARS_TEX): vars.yaml $(VARS2TEX)
 	@ python3 $(VARS2TEX) vars.yaml $(VARS_TEX)

@@ -27,14 +27,8 @@
     - Multiplexer, latch
     - *GROUP WORK:* truth table then circuit for a multiplexer
 ## Computer Architecture
-- Intro: Von Neumann Architecture
+- Von Neumann Architecture
     - CPU, ALU, registers, memory, busses, IO
-    - *GROUP WORK:*
-- Execution cycle
-    - Fetch, decode, execute, write, clock-driven execution
-    - *GROUP WORK:*
-- Instruction-Level Parallelism
-    - Pipelining, data hazard, register renaming, control hazard, branch prediction, eager execution, superpipelining, superscalar execution, VLIW, SIMD
     - *GROUP WORK:*
 - Storage Hierarchy
     - Book storage hierarchy, caching, temporal locality, spatial locality, physical storage mechanisms
@@ -43,20 +37,25 @@
     - Charge traps. SSDs. Write endurance. Write by page (~kB), erase by block (~MB)
     - Magnetic domains. HDD. Write by sector (~kB)
     - *GROUP WORK:*
-- Performance & Resiliency
-    - Prefetching, write-back caching, hardware compression, block-level deduplication, log-structured filesystem, memory interleaving, storage alignment
-    - Cosmic rays, hardware failure, power failure, journaling, ECC, CRC, Hamming codes, checksums, copy on write, mirroring, RAID, XOR parity
+- Execution cycle
+    - Fetch, decode, execute, write, clock-driven execution
     - *GROUP WORK:*
+- Instruction-Level Parallelism
+    - Pipelining, data hazard, register renaming, control hazard, branch prediction, eager execution, superpipelining, superscalar execution, VLIW, SIMD
+    - *GROUP WORK:*
+- Bonus: Performance & Resiliency
+    - Single-slide blurbs on some advanced topics for possible projects. Prefetching, write-back caching, hardware compression, block-level deduplication, log-structured filesystem, memory interleaving, storage alignment, cosmic rays, hardware failure, power failure, journaling, ECC, CRC, Hamming codes, checksums, copy on write, mirroring, RAID, XOR parity
 ## Linux Shell
-- GUIs are nice! AI is super convenient! but sometimes you need to work with a system where that stuff is not available. You might be the one setting it up!
+- Intro: GUIs are nice! AI is super convenient! but sometimes you need to work with a system where that stuff is not available. You might be the one setting it up!
 - VM setup?
 - Shell commands?
 - Piping?
 - Conditionals and Loops?
 ## Assembly Programming
-- Intro: remember von neuman arch. registers
+- Intro: remember von neuman arch
     - *GROUP WORK:*
-- Basic operations... ADD, SUB, AND, MUL, LSL... this is pretty awkward to test
+- Basic operations
+    - ... ADD, SUB, AND, MUL, LSL... this is pretty awkward to test
     - *GROUP WORK:*
 - Loading and storing data
     - Stack vs heap
@@ -64,11 +63,12 @@
     - *GROUP WORK:*
 - IO using printf and scanf
     - *GROUP WORK:*
-- Automated Testing?
+- Automated Testing
 ## Control Flow
 - Comparison & Conditionals
 - Loops
-- Function Calls (`BL`, `RET`)
+- Function Calls
+    - (`BL`, `RET`)
 - Stack frames
 ## OS Concepts
 - Booting, kernel, system calls
