@@ -162,6 +162,19 @@ In practice, it's often convenient to use hexadecimal (base 16) instead.
 
 Hexadecimal values are always prefixed with "0x" to avoid ambiguity.
 
+%### Why Hex
+
+%Suppose you are designing a 16-bit configuration register for a remote control toy car:
+%- 4 bits for power settings
+%- 4 bits for diagnostic status
+%- 4 bits for right motor speed (0-15)
+%- 4 bits for left motor speed
+
+% hard-coding a big string of ones and zeroes is tedious and error-prone
+% easier to verify the length of 4 nibbles vs 16 bits
+% easier to count over 3 nibbles than 12 bits when updating a value
+% values are often 4 bits long
+
 ### Converting Between Binary and Hexadecimal
 
 Converting back and forth between binary and hexadecimal does not require any
@@ -234,7 +247,11 @@ Note: it's very easy to make mistakes by hand. I will **not** ask you to do this
 
 ### Group Work
 
-TODO: this
+Please work together on the whiteboard:
+
+- Convert 183 to 8-bit binary
+- Convert 0xB7 to decimal
+- Convert 0b01101010 to hexadecimal
 
 ## Negative Integers
 
