@@ -130,44 +130,24 @@ Start with the binary value: 0b1100100101100000
 1. Why do we divide the mantissa by 1024? How does this affect the range of possible values?
 1. There is another half-precision floating point format (called `bfloat16`) which uses an 8-bit exponent and a 7-bit mantissa. How would this affect the range and precision?
 
+## Serialized Data
+
+The following data is a binary string. It's written in hex for brevity:
+```
+7B 22 69 64 22 3A 20 34 32 7D 00
+```
+
+1. Use an ASCII table to decode this data into human-legible text. What format is it?
+1. How many bytes does it take to store the above data? How does that compare to just storing the integer?
+1. Given the difference, why might you choose to store data this way rather than as an integer?
+
+Create a tiny 10 x 10 pixel image on your computer. Save it as a BMP or PNG. 
+
+1. How many bytes of data do you need to express this image? Note: it probably uses 24-bit color. 
+1. What is the size of the image (in bytes) on your computer? How do you explain the difference?
+1. Now repeat the test using 100 x 100 pixels. How does your hypothesis hold up?
+
 # Data Transformation
-
-
-
-## ASCII
-
-Look up an ASCII table. and use it to fill out the corresponding values for each character below. Enter values in decimal. An ASCII table will be provided if you need one on the test.
-            
-1. Write the string `"CSCI241"` as a sequence of ASCII values. Don't forget the null byte at the end of the string.
-1. Write the string `"h3ll0 :)"` as a sequence of ASCII values.
-
-
-
-
-
-1. Convert 0b01011001 from binary to decimal.
-1. Convert 243 from decimal to binary.
-1. Convert 0x13 from hexadecimal to binary (do not convert to decimal in between).
-1. Convert 0b11110110 from binary to hexadecimal (do not convert to decimal in between).
-1. Convert 0x13 from hex to decimal.
-1. Convert 10957 from decimal to hex.
-1. Convert -17 to 8-bit signed magnitude binary.
-1. Convert -17 to 8-bit two's complement binary.
-1. Compute the sum 0b11010111 + 0b01001001 of two's complement binary integers. Verify your computation by converting the summands and result to decimal.
-1. Compute the difference 0b10000111 - 0b01001001 of two's complement binary integers. Convert all three integers to decimal to verify your answer.
-1. Compute the product 0b00000110 * 0b00001111 of two's complement binary integers. Convert all three integers to decimal to verify your answer.
-1. Convert the unsigned fixed point binary number 0b01.100010 into decimal.
-1. Find each character in the table below, and fill in its ASCII value (in decimal).
-    TODO
-1. Write the string "Hardware Design" as a sequence of ASCII values, by matching up each character with its ASCII value. Don't forget the null character!
-
-## JSON
-
-
-
-
-
-
 
 ## Encryption
 
@@ -193,7 +173,9 @@ Person A: decrypt the message using your private key
 1. Compute $m = c^d \pmod{n}$
 1. Confirm with your partner that you have correctly decrypted their value
 
+## Compression
 
+TODO
 
 
 
