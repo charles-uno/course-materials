@@ -3,6 +3,24 @@
 
 TODO: get a better ASCII table? make sure the null byte is explicitly visible
 
+
+## Positive Integers
+
+TODO
+
+## Negative Integers
+
+TODO
+
+## Non-Integer Data
+
+TODO
+
+## Data Transformation
+
+TODO
+
+
 1. Convert the unsigned binary integer `0b00011101` to decimal.
 2. Convert the unsigned binary integer `0b00011101` to hexadecimal.
 3. Convert the decimal number -22 to 8-bit two's complement binary.

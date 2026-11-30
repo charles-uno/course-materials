@@ -12,8 +12,8 @@ BOLD = "\033[1m"
 RESET = "\033[0m"
 
 OK = f"{GREEN}✓{RESET}"
+WIP = f"{YELLOW}~{RESET}"
 MISS = f"{RED}✗{RESET}"
-NOFILE = f"{YELLOW}-{RESET}"
 
 
 def slugify(text: str) -> str:
@@ -40,17 +40,51 @@ def parse_outline(path: str) -> list[tuple[str, list[str]]]:
     return chapters
 
 
-def get_headings_by_level(md_path: str) -> dict[int, list[str]]:
+def is_in_progress(body: str) -> bool:
+    if "TODO" in body:
+        return True
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("%"):
+            continue
+        return False
+    return True
+
+
+def parse_md_sections(md_path: str) -> tuple[dict[int, list[str]], dict[tuple[int, str], str]]:
+    """Return (headings_by_level, body_by_level_and_norm_heading)."""
     by_level: dict[int, list[str]] = {1: [], 2: []}
+    bodies: dict[tuple[int, str], str] = {}
     if not os.path.isfile(md_path):
-        return by_level
-    pattern = re.compile(r"^(#{1,6})\s+(.+)$")
+        return by_level, bodies
+
     with open(md_path, "r") as handle:
-        for line in handle:
-            m = pattern.match(line.strip())
-            if m and len(m.group(1)) in by_level:
-                by_level[len(m.group(1))].append(m.group(2).strip())
-    return by_level
+        lines = handle.readlines()
+
+    pattern = re.compile(r"^(#{1,6})\s+(.+)$")
+    heading_positions: list[tuple[int, int, str]] = []
+    for i, line in enumerate(lines):
+        m = pattern.match(line.strip())
+        if m:
+            lvl = len(m.group(1))
+            text = m.group(2).strip()
+            heading_positions.append((i, lvl, text))
+            if lvl in by_level:
+                by_level[lvl].append(text)
+
+    for idx, (line_no, lvl, text) in enumerate(heading_positions):
+        if lvl not in (1, 2):
+            continue
+        end_line = len(lines)
+        for next_line_no, next_lvl, _ in heading_positions[idx + 1 :]:
+            if next_lvl <= lvl:
+                end_line = next_line_no
+                break
+        body = "".join(lines[line_no + 1 : end_line])
+        key = (lvl, normalize(text))
+        bodies[key] = bodies.get(key, "") + body
+
+    return by_level, bodies
 
 
 def get_section_candidates(
@@ -84,6 +118,7 @@ def main() -> int:
     chapters = parse_outline(outline_path)
     missing_chapters = 0
     missing_items = 0
+    wip_items = 0
     unexpected_items = 0
     total_sections = 0
     covered_sections = 0
@@ -112,12 +147,9 @@ def main() -> int:
             "hw": (os.path.join(ch_dir, "homework.md"), (1, 2)),
             "exam": (os.path.join(ch_dir, "exam.md"), (1, 2)),
         }
-        exists = {k: os.path.isfile(p) for k, (p, _) in files.items()}
-        by_level = {k: get_headings_by_level(p) for k, (p, _) in files.items()}
-        headings = {
-            k: {normalize(h) for lvl in lvls for h in by_level[k][lvl]}
-            for k, (_, lvls) in files.items()
-        }
+        parsed = {k: parse_md_sections(p) for k, (p, _) in files.items()}
+        by_level = {k: parsed[k][0] for k in files}
+        bodies = {k: parsed[k][1] for k in files}
 
         print("  slides  hw    exam  section")
         for sec in sections:
@@ -126,23 +158,29 @@ def main() -> int:
             row = []
             sec_ok = True
             for key in ("slides", "hw", "exam"):
-                if not exists[key]:
-                    row.append(NOFILE)
-                    sec_ok = False
-                    missing_items += 1
-                elif norm_sec in headings[key]:
-                    row.append(OK)
-                else:
+                _, lvls = files[key]
+                matched_bodies = [
+                    bodies[key][(lvl, norm_sec)]
+                    for lvl in lvls
+                    if (lvl, norm_sec) in bodies[key]
+                ]
+                if not matched_bodies:
                     row.append(MISS)
                     sec_ok = False
                     missing_items += 1
+                elif any(is_in_progress(b) for b in matched_bodies):
+                    row.append(WIP)
+                    sec_ok = False
+                    wip_items += 1
+                else:
+                    row.append(OK)
             if sec_ok:
                 covered_sections += 1
             print(f"  {row[0]}       {row[1]}     {row[2]}     {sec}")
 
         expected_norm = {normalize(s) for s in sections}
         for key in ("slides", "hw", "exam"):
-            if not exists[key]:
+            if not os.path.isfile(files[key][0]):
                 continue
             candidates = get_section_candidates(key, by_level[key], norm_title)
             extras = [
@@ -155,11 +193,17 @@ def main() -> int:
         print()
 
     print(
-        f"{BOLD}Summary:{RESET} {covered_sections}/{total_sections} sections fully covered "
-        f"({missing_chapters} missing chapter dirs, {missing_items} missing, {unexpected_items} unexpected)"
+        f"{BOLD}Summary:{RESET} {covered_sections}/{total_sections} sections done "
+        f"({missing_chapters} missing chapter dirs, {missing_items} missing, "
+        f"{wip_items} in progress, {unexpected_items} unexpected)"
     )
-    print(f"Legend: {OK} found  {MISS} missing heading  {NOFILE} file not yet created")
-    return 0 if (missing_chapters == 0 and missing_items == 0 and unexpected_items == 0) else 1
+    print(f"Legend: {OK} done  {WIP} in progress (empty/TODO)  {MISS} missing")
+    return 0 if (
+        missing_chapters == 0
+        and missing_items == 0
+        and wip_items == 0
+        and unexpected_items == 0
+    ) else 1
 
 
 if __name__ == "__main__":
