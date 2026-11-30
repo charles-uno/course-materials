@@ -3,7 +3,7 @@ beamer: true
 
 
 
-# Shell Scripting
+# Linux Shell
 
 ## The Shell
 
