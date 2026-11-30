@@ -3,6 +3,23 @@
 
 # Networking
 
+## Application Layer
+
+TODO
+
+## Transport Layer
+
+TODO
+
+## Internet Layer
+
+TODO
+
+## Link Layer
+
+TODO
+
+
 1. Give a one-sentence summary of each layer in the TCP/IP model: Application, Transport, Internet, Link.
 2. Briefly explain DNS.
 3. Briefly explain the TCP and UDP transport protocols. Give one example of a case where TCP is more appropriate. Give one example of a case where UDP is more appropriate.
