@@ -13,7 +13,7 @@ jobs:
           run: |
             cd hardware-design
             apk add --no-cache python3 py3-pip make yaml-dev gcc musl-dev python3-dev
-            pip3 install -r hardware-design/scripts/requirements.txt --break-system-packages
+            pip3 install -r scripts/requirements.txt --break-system-packages
             make
 
       - name: upload artifacts
