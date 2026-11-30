@@ -2,6 +2,26 @@ title: Logic Representation
 date: March 1, 2027
 ---
 
+## Truth Tables
+
+TODO
+
+## Logic Circuits
+
+TODO
+
+## Math Circuits
+
+TODO
+
+## Control Circuits
+
+TODO
+
+
+
+
+
 
 1. Make a truth table for the boolean function $f(A,B,C) = (A\textrm{ xor }B)\textrm{ and }(\textrm{not }C)$.
 2. Draw a logic circuit for the function $f(A,B,C)$ from above.

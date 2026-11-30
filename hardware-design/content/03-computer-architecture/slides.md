@@ -12,7 +12,7 @@ $$$
 \includegraphics[width=\columnwidth]{images/von-neumann-architecture.png}
 $$$
 
-## Hardware Components
+## Von Neumann Architecture
 
 ### What's Where?
 $$$
@@ -83,7 +83,7 @@ We'll talk more about storage later
 % ### Group Exercises
 % TODO: this
 
-## Executing an Instruction
+## The Execution Cycle
 
 ### Execution Steps
 There are four steps to executing an instruction:
@@ -440,7 +440,7 @@ Processing unit performs execution.
 - General purpose registers store program data.
 
 
-## Memory Hierarchy
+## Storage Hierarchy
 
 ### Size vs Speed
 

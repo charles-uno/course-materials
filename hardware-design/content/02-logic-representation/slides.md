@@ -14,12 +14,19 @@ beamer: true
 
 ## Truth Tables
 
+TODO
+
 ## Logic Circuits
 
-## Arithmetic with Circuits
+TODO
+
+## Math Circuits
+
+TODO
 
 ## Control Circuits
 
+TODO
 
 
 

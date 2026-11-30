@@ -10,20 +10,20 @@
     - *GROUP WORK:* representation of non-exact values, subtraction with formulas
     - ASCII and unicode, sound, color, images, video, HTML, JSON, Thrift
     - *GROUP WORK:* convert a string to ASCII to ones and zeroes
-- Data transformation
+- Data Transformation
     - Hashing, checksums, compression, space-time complexity tradeoff, lossy vs lossless, encryption
     - *GROUP WORK:*
 ## Logic Representation
-- Truth tables
+- Truth Tables
     - Boolean logic, operators
     - *GROUP WORK:* convert between boolean expressions, truth tables
-- Logic circuits
+- Logic Circuits
     - Logic gates, functional completeness, multiple inputs/outputs
     - *GROUP WORK:*
-- Math circuits
+- Math Circuits
     - Addition, multiplication, comparison
     - *GROUP WORK:* truth table then circuit for two-bit multiplication
-- Control circuits
+- Control Circuits
     - Multiplexer, latch
     - *GROUP WORK:* truth table then circuit for a multiplexer
 ## Computer Architecture
@@ -37,7 +37,7 @@
     - Charge traps. SSDs. Write endurance. Write by page (~kB), erase by block (~MB)
     - Magnetic domains. HDD. Write by sector (~kB)
     - *GROUP WORK:*
-- Execution cycle
+- The Execution cycle
     - Fetch, decode, execute, write, clock-driven execution
     - *GROUP WORK:*
 - Instruction-Level Parallelism

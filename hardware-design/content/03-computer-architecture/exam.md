@@ -1,6 +1,22 @@
 
 ---
 
+## Von Neumann Architecture
+
+TODO
+
+## Storage Hierarchy
+
+TODO
+
+## The Execution Cycle
+
+TODO
+
+## Instruction-Level Parallelism
+
+TODO
+
 1. What is the role of the CPU in a computer?
 2. What is the role of main memory in a computer?
 3. If the clock rate is 1 GHz, how long does it take one instruction to complete? Explain your answer using words.
