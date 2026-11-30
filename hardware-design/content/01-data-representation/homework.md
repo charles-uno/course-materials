@@ -156,10 +156,10 @@ In this exercise you and a peer will perform RSA encryption by hand. You may use
 Person A: create your public and private keys
 
 1. Choose two prime numbers $p$ and $q$ between 50 and 100. Keep $p$ and $q$ secret
-2. Compute $n = pq$
 3. Compute the lowest common multiple of $p-1$ and $q-1$. This value is called $\lambda$. Keep $\lambda$ secret
 4. Choose a prime number $e < \lambda$
 5. Find a value $d$ such that $e \cdot d \equiv 1 \pmod{\lambda}$. Keep $d$ secret
+2. Compute $n = pq$
 6. Share $n$ and $e$ with person B. These two values make up your public key
 
 Person B: encrypt a message for person A using their public key

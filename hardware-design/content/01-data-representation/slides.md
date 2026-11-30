@@ -531,3 +531,10 @@ TODO
 ### Lossy vs Lossless
 
 ### Encryption
+
+
+p, q are prime
+
+n = pq is part of your public key
+
+prime decomposition is unique. why is this secure? can't they just factor n into p, q?
