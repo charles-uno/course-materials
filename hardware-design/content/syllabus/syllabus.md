@@ -77,7 +77,7 @@ I will make the rules more complicated if necessary to nudge people to work toge
 
 You will choose a topic which goes beyond the material covered in class. Dig into your topic. Create something you can be proud of. Then show it off to the class. 
 
-Coding and research papers are fine. Or you could do an interpretive dance about radiation-hardened computing. 
+Coding and research papers are fine. Or you could do an interpretive dance about radiation-hardened computing. Let yourself cook.
 
 ## Final Exam
 
