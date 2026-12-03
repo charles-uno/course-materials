@@ -17,24 +17,15 @@ Office hours can be for more than just course work. I am happy to chat about car
 
 ## Course Description
 
-Computers sometimes feel like magic! You write code (or maybe even a sentence) and it figures out complex tasks. But it's not magic. It's physics and logic. 
+Computers sometimes feel like magic! You write code (or maybe even a sentence) and it figures out complex tasks. But it's not magic. It's physics and logic. This course is about breaking down the fundamental components and processes that power computers. This provides critical scaffolding for the study of higher-level concepts in computing. 
 
-This course is about breaking down the fundamental components and processes that power computers. In particular:
+Course materials are broken down into nine units as follows:
 
-- The basic components of a computer
-- How data is stored using ones and zeroes
-- Building electrical circuits to perform math and logic
-- Coding exercises in Assembly (a very low-level language)
-
-## Material Covered
-
-Course material is broken down into nine units:
-
-- **Data Representation.** Representation of numbers, text, and other data using ones and zeroes
-- **Logic Representation.** Logic gates, logic circuits, control circuits, and arithmetic
+- **Data Representation.** Representation of numbers, text, etc ones and zeroes
+- **Logic Representation.** Logic gates, control circuits, and arithmetic
 - **Computer Architecture.** Execution and storage on a clock-driven system
-- **Linux Shell.** Navigating a Linux system or network using a command line interface
-- **Assemly Programming.** Text input, text output, and basic commands in Assembly
+- **Linux Shell.** Navigating a Linux system using the command line interface
+- **Assemly Programming.** Input, output, and variables in Assembly
 - **Control Flow.** Functions, conditionals, and loops in Assembly
 - **OS Concepts.** Booting, parallelism, concurrency, and OS kernels
 - **Breadboards.** Hands-on computer logic using resistors and transistors
@@ -44,20 +35,15 @@ Course material is broken down into nine units:
 
 Your grade is determined as follows:
 
-- 30\% Quiz 1
-- 30\% Quiz 2
-- 30\% Quiz 3
+- 30\% Homework
+- 20\% Exam 1 (units 1-3)
+- 20\% Exam 2 (units 4-6)
+- 20\% Exam 3 (units 7-9)
 - 10\% Project
 
-Each quiz covers three units. The final covers all nine again. It's basically a do-over on the quizzes. I'll keep whichever score is better for each unit. 
+The final exam is basically a do-over for earlier exams. I'll keep whichever score is better for each unit. If you get full credit for a unit your first time around, you can skip that part of the final completely.
 
-If you get full credit for a unit on the quiz, you can skip that part of the final entirely. 
-
-Homework assignments are practice for the quiz. They are also an opportunity to get feedback from the TAs. The goal for homework should not be to get it right. The goal is to spend some time engaging with the material. 
-
-## Grade Scale
-
-Pretty standard: 
+Grading scale:
 
 | Grade Percent | Letter Grade | 
 |:-------------:|:-------------|
