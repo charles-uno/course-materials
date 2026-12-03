@@ -41,8 +41,6 @@ Your grade is determined as follows:
 - 20\% Exam 3 (units 7-9)
 - 10\% Project
 
-The final exam is basically a do-over for earlier exams. I'll keep whichever score is better for each unit. If you get full credit for a unit your first time around, you can skip that part of the final completely.
-
 Grading scale:
 
 | Grade Percent | Letter Grade | 
@@ -61,9 +59,31 @@ Grading scale:
 
 I reserve the right to adjust a grade up in consideration of unusual circumstances. I will never adjust a grade down.
 
+## Homework
+
+When I ask you to do math, it's not because I need your help with the calculations. The point of the assignment is to get you to sit down and engage with the material. Sometimes it's tedious. Sorry! Learning takes time!
+
+I realize that you can scan the whole assignment into an LLM and get perfect answers. Please don't do that. It's a waste of everyone's time. 
+
+Assignments are graded on good faith completion. It's possible to get perfect scores even if you make some mistakes. That said, if you're having a lot of trouble with the homework, it may be an indication that you should seek support before the quiz.
+
+## Group Work
+
+We will regularly split out into groups during class for discussions, or to work through a problem on the whiteboard. I understand that some of you prefer to work alone. I am asking you to work as a group. 
+
+I will make the rules more complicated if necessary to nudge people to work together.
+
+## Project
+
+You will choose a topic which goes beyond the material covered in class. Dig into your topic. Create something you can be proud of. Then show it off to the class. 
+
+Coding and research papers are fine. Or you could do an interpretive dance about radiation-hardened computing. 
+
 ## Final Exam
 
 May 15th at 9am
+
+The final exam is basically a do-over for earlier exams. I'll keep whichever score is better for each unit. If you get full credit for a unit your first time around, you can skip that part of the final completely.
 
 ## Extra Credit
 

@@ -14,16 +14,15 @@ $$$
 
 ### Course Overview
 
-Computers feel like magic. You type words. The machine does complex things. Especially in the era of LLMs
+Computers feel like magic. You type code (or maybe sentences) and the machine does complex things. But it's not magic. Computers are made of semiconductors, metal, and magnets. Three different kinds of rocks
 
-But it's not magic. Computers are made of semiconductors, metal, and magnets. Three different kinds of rocks
+This course is about demystifying the machine and exploring how, fundamentally, computers do what they do. In particular, we'll explore:
 
-This course is about demystifying the machine and exploring how, fundamentally, computers do what they do. Specifically, we'll be looking at:
+- How data is stored using ones and zeroes
+- How electrical signals perform math and logic
+- The boundary between software and hardware
 
-- The fundamental components of a computer
-- How data is stored on a computer
-- Building electrical circuits to perform logic
-- Programming in Assembly (a very low-level language)
+The concepts from this course provide critical scaffolding for all sorts of advanced topics in computing. 
 
 % ### Why bother?
 
@@ -34,35 +33,37 @@ This course is about demystifying the machine and exploring how, fundamentally, 
 
 ### Course Grade Breakdown
 
-- 30\% quiz 1
-- 30\% quiz 2
-- 30\% quiz 3
-- 10\% project
+- 30\% Homework
+- 20\% Quiz 1 (units 1-3)
+- 20\% Quiz 2 (units 4-6)
+- 20\% Quiz 3 (units 7-9)
+- 10\% Project
 
-### Standards-Based Grading
+The final exam is basically a do-over for the quizzes. I'll keep whichever score is better
 
-- Course content is broken into nine standards
-- Each exam covers three standards
-- The final exam is a do-over on all nine
-- You only have to demonstrate proficiency once
-- If you demonstrate proficiency on the quiz, you're good. Full credit. You can skip that part of the final
-- If you demonstrate profociency on the final, full credit, regardless of your grade on the quiz
+### Clarification: The Final
 
-## Group Work
+- DR is covered on Quiz 1 and also on the final
+- I'll keep whichever score is better
+- If you get full credit on the quiz, you can skip that part of the final
+
+### Homework
+
+When I ask you to do math, it's not because I need your help with the calculations. The point of the assignment is to get you to sit down and engage with the material. Sometimes it's tedious. Sorry! Learning takes time!
+
+### Project
+
+- Each person will have a different topic
+- You will go beyond the content covered in class
+- Format is up to you. Code, essay, poetry, painting, etc
+- You will present to the class. Two slides and a demo. Five minutes total
 
 ### Group Work
 
 - We will regularly break into groups to work on problems
-- 2-4 people per group
-- Please actually work together!
 - Talk it out until everyone is on the same page
-- Anyone in your group may be called on
-
-### Please Actually Work Together!
-
-- You may prefer to work alone
-- I am asking you to work together
-- If the room is dead quiet, I can tell if you are not actually working together
+- You may prefer to work alone. I am asking you to work together
+- If the room is dead quiet, I will know that you are not working together
 - I will make the rules more complicated if necessary
 
 ## Important Links
