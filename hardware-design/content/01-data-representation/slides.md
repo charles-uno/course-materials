@@ -628,7 +628,15 @@ You'll work through an example in the homework. TLDR:
 
 ### Summary
 
+TODO
 
 ### Group Work
 
-TODO
+This is a Caeser cypher. The letters have all been shifted by a set amount.
+
+```
+wkh txlfn eurzq ira mxpsv ryhu wkh odcb grj
+```
+
+- How can you break the cypher without trying all 26 possible combinations?
+- What properties of english text leak through, and how does modern encryption prevent this?
