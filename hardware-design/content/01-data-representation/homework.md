@@ -141,6 +141,12 @@ Create a tiny 10 x 10 pixel image on your computer. Save it as a BMP or PNG.
 
 # Data Transformation
 
+## Compression
+
+TODO
+
+
+
 ## Encryption
 
 In this exercise you and a peer will perform RSA encryption by hand. You may use a calculator for the math.
@@ -164,11 +170,5 @@ Person A: decrypt the message using your private key
 
 1. Compute $m = c^d \pmod{n}$
 1. Confirm with your partner that you have correctly decrypted their value
-
-## Compression
-
-TODO
-
-
 
 

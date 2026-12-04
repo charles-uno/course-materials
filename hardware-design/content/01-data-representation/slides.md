@@ -545,20 +545,89 @@ Here is a sequence of characters, expressed as hex bytes:
 
 ## Data Transformation
 
-TODO
+### Repetitive Data
 
-### Hashing
-
-### Checksums
+- How would you feel if I asked you to get out a sheet of paper and write down the alphabet 100 times?
+- Does this seem like a good use of time? Does it seem like a good use of paper?
+- How do we feel about using a computer to write and store repetitive data? 
 
 ### Compression
 
-### Space/Time Tradeoff
+- Instead of literally writing down the alphabet 100 times, you can write: "the alphabet 100 times"
+- Now you have the same information expressed much more efficiently
+- Computers do this too. It's called **compression**
+
+### Compression \& Entropy
+
+- Compression works by identifying patterns in the data, then swapping out the pattern for shorthand
+- Data with lots of patterns is easier to compress
+- Data with few patterns is hard to compress
+- You may also see the term **entropy**, meaning "randomness" or "disorder"
+
+### Space/Time Complexity
+
+- Some patterns are obvious. Some aren't
+- If you spend more time looking for patterns, you will probably find them
+- More effort up front allows you to compress the same data into fewer bytes
+- Eventually you will spend a lot of time looking for a pattern that saves you very little
+- Are you willing to wait twice as long to make your data 10\% smaller? How about 1\% smaller?
 
 ### Lossy vs Lossless
 
-### Encryption
+- Lossless: when you uncompress the data, you get back exactly the same ones and zeroes
+- Lossy: impossible to restore the original data
 
+![JPG image compression](images/jpg-compression-wikipedia.png)
+
+### When is lossy compression allowed?
+
+- JPG format stores images in terms of patterns, not individual pixels
+- MP3 sound files throw away frequencies too high/low for human hearing
+- You would never use lossy compression for (eg) financial data
+
+### Compression \& Encryption
+
+- Compression allows you to express your information in fewer bits
+- If we send those bits over a WiFi network, anyone nearby can see them and uncompress them
+- In order to keep our data private, we must **encrypt** it
+- Encrypted data looks random until decrypted by the correct key
+
+### How does encryption work?
+
+You'll work through an example in the homework. TLDR:
+
+- Choose two very large prime numbers $q$ and $q$
+- The product $pq$ is your public key. You can share this with anyone
+- People can use your public key to encrypt data to send to you
+- You use your private key to decrypt it
+- Prime factorization is unique! In theory, anyone could figure out $p$ and $q$ from your public key. But factoring large numbers takes a long time
+
+### What about AI and quantum computing?
+
+- Encryption works because it's difficult to factor large numbers
+- Someone may figure out a shortcut using AI, quantum computers, etc
+- If that happens, encryption is broken. Anything sent over a network is pretty much public. Financial data, passwords, etc
+- As far as we know, nobody has done it yet
+
+
+
+
+
+
+
+### Entropy
+
+An attacker can look at patterns in your data to infer meaning. 
+
+Encrypted data looks like random junk
+
+
+### Checksums
+
+### Hashing
+
+
+TODO
 
 p, q are prime
 
