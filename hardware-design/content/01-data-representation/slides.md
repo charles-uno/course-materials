@@ -330,7 +330,7 @@ In order to subtract two numbers, flip the sign on the second one.
 - Flip the bits then add 1 so -8 is 0b11111000
 - Then add 0b00011011 + 0b11111000
 - Result is 0b100010011 (9 bits)
-- Throw away the overflow
+- Throw away the overflow so result is 0b00010011 (aka 19)
 
 ### Group Work
 
@@ -399,7 +399,7 @@ Floating point numbers are a bit more complicated, but much more flexible. For
 a 16-bit floating point number we get:
 
 - 1 bit for the sign
-- 5 bits for the exponent (value -14 to 15)
+- 5 bits for the exponent (value -16 to 15)
 - 10 bits for the mantissa (value 0 to 1023)
 
 To turn those components into a value we use:
@@ -469,12 +469,13 @@ point. This is true even if both formats use the same number of bits.
 
 So what's the catch?
 
-% can't express some numbers exactly. 0.1 + 0.2 = 0.30000000000000004
-% loss of precision when subtracting similar numbers
-% large gap between representable large numbers
+### Floating Point Limitations
 
-% ### Group Exercises
-% TODO: this
+So what's the catch?
+
+- Loss of precision when subtracting similar numbers
+- Can't express numbers exactly
+- Representation gaps between large numbers
 
 %        \item Convert 0b100110.10 from fixed-point binary to decimal.
 %        \item Convert 23.75 from decimal to fixed-point binary.
@@ -499,7 +500,7 @@ $$$
 
 - ASCII strictly uses one byte per character
 - Unicode uses 1-4 characters per bit
-- How 
+- How does that work?
 
 % ASCII is 128 characters. first bit of the byte is always zero. go from there
 % first 128 characters of unicode are backwards compatible
@@ -518,8 +519,6 @@ $$$
 - To store sound, store the movement of the speaker cone
 ![speakers](images/speakers)
 
-### Video
-
 ### Serializing Structured Data
 
 - When you go to a website, how does your browser know what to display?
@@ -536,12 +535,16 @@ $$$
 
 ### Summary
 
-- We can approximate decimals as fractions
-- We can express fractions using integers
-- We can express sound and color using integers
-- Strings are sequences of characters
-- We can express characters using integers
-- Integers can be converted to binary
+Binary integers are building blocks to express all sorts of data: 
+
+- We can approximate decimals as fractions, then express fractions in terms of integers
+- We can express sound and color as sequences of integers
+- Data structures can become text, text can be broken into characters, characters can be represented as integers
+
+### Group Work
+
+TODO
+
 
 ## Data Transformation
 
