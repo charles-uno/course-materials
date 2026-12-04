@@ -15,6 +15,8 @@ OK = f"{GREEN}✓{RESET}"
 WIP = f"{YELLOW}~{RESET}"
 MISS = f"{RED}✗{RESET}"
 
+MAX_SEC_WIDTH = 34
+
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
@@ -22,6 +24,12 @@ def slugify(text: str) -> str:
 
 def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text.replace(r"\&", "&")).strip().lower()
+
+
+def truncate(text: str, width: int) -> str:
+    if len(text) <= width:
+        return text
+    return text[: width - 3] + "..."
 
 
 def parse_outline(path: str) -> list[tuple[str, list[str]]]:
@@ -92,8 +100,6 @@ def get_section_candidates(
 ) -> list[str]:
     if key == "slides":
         return by_level[2]
-    # In homework/exam, sections are `#` if non-chapter `#` headings exist;
-    # otherwise fall back to `##` (for files where `#` is the chapter title).
     h1_non_title = [h for h in by_level[1] if normalize(h) != norm_chapter_title]
     if h1_non_title:
         return h1_non_title
@@ -123,24 +129,28 @@ def main() -> int:
     total_sections = 0
     covered_sections = 0
 
+    resolved = []
     for idx, (title, sections) in enumerate(chapters, start=1):
         slug = slugify(title)
-        norm_title = normalize(title)
-        ch_dir, exact = find_chapter_dir(content_dir, idx, slug)
         expected_name = f"{idx:02d}-{slug}"
+        ch_dir, exact = find_chapter_dir(content_dir, idx, slug)
+        dir_name = os.path.basename(ch_dir) if ch_dir else expected_name
+        resolved.append((title, sections, ch_dir, exact, expected_name, dir_name))
 
+    dir_width = max((len(r[5]) for r in resolved), default=0)
+    sec_width = min(
+        MAX_SEC_WIDTH,
+        max((len(s) for _, secs, *_ in resolved for s in secs), default=0),
+    )
+
+    for title, sections, ch_dir, exact, expected_name, dir_name in resolved:
+        norm_title = normalize(title)
         if ch_dir is None:
-            print(f"{BOLD}{RED}✗ {expected_name}{RESET} ({title}) — directory missing")
+            print(f"{RED}{expected_name}: directory missing{RESET}")
             missing_chapters += 1
             missing_items += len(sections) * 3
             total_sections += len(sections)
             continue
-
-        dir_name = os.path.basename(ch_dir)
-        header = f"{BOLD}{dir_name}{RESET} ({title})"
-        if not exact:
-            header += f" {YELLOW}[expected {expected_name}]{RESET}"
-        print(header)
 
         files = {
             "slides": (os.path.join(ch_dir, "slides.md"), (2,)),
@@ -151,11 +161,11 @@ def main() -> int:
         by_level = {k: parsed[k][0] for k in files}
         bodies = {k: parsed[k][1] for k in files}
 
-        print("  slides  hw    exam  section")
+        prefix = f"{dir_name}:".ljust(dir_width + 1)
         for sec in sections:
             total_sections += 1
             norm_sec = normalize(sec)
-            row = []
+            statuses = {}
             sec_ok = True
             for key in ("slides", "hw", "exam"):
                 _, lvls = files[key]
@@ -165,20 +175,25 @@ def main() -> int:
                     if (lvl, norm_sec) in bodies[key]
                 ]
                 if not matched_bodies:
-                    row.append(MISS)
+                    statuses[key] = MISS
                     sec_ok = False
                     missing_items += 1
                 elif any(is_in_progress(b) for b in matched_bodies):
-                    row.append(WIP)
+                    statuses[key] = WIP
                     sec_ok = False
                     wip_items += 1
                 else:
-                    row.append(OK)
+                    statuses[key] = OK
             if sec_ok:
                 covered_sections += 1
-            print(f"  {row[0]}       {row[1]}     {row[2]}     {sec}")
+            label = truncate(sec, sec_width).ljust(sec_width)
+            print(
+                f"{prefix} {label}  "
+                f"slides{statuses['slides']}  hw{statuses['hw']}  exam{statuses['exam']}"
+            )
 
         expected_norm = {normalize(s) for s in sections}
+        unexpected_in = []
         for key in ("slides", "hw", "exam"):
             if not os.path.isfile(files[key][0]):
                 continue
@@ -189,9 +204,13 @@ def main() -> int:
             ]
             if extras:
                 unexpected_items += len(extras)
-                print(f"  {YELLOW}unexpected ({key}):{RESET} {', '.join(extras)}")
-        print()
+                unexpected_in.append(key)
+        if unexpected_in:
+            print(f"{YELLOW}NOTE: unexpected sections in {', '.join(unexpected_in)}{RESET}")
+        if not exact:
+            print(f"{YELLOW}NOTE: {dir_name} expected to be named {expected_name}{RESET}")
 
+    print()
     print(
         f"{BOLD}Summary:{RESET} {covered_sections}/{total_sections} sections done "
         f"({missing_chapters} missing chapter dirs, {missing_items} missing, "
