@@ -7,9 +7,9 @@ TODO: Encourage use of AI tools for debugging! This is a great use case because 
 
 # Shell Scripting
 
-intro to shell scripting for CS
+Please read [this resource](https://missing.csail.mit.edu/2020/course-shell/) about the Linux shell. Note: this is part of a longer series called "The Missing Semester of Your CS Education". It's a good resource! You are welcome to explore it further, but only this first page is required.
 
-https://missing.csail.mit.edu/2020/course-shell/
+
 
 
 

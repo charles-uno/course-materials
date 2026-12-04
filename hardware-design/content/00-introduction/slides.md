@@ -29,14 +29,31 @@ The concepts from this course provide critical scaffolding for all sorts of adva
 % this stuff is interesting!
 % concepts carry over in ways that are not always obvious
 
+### Topics
+
+Quiz 1:
+- Data Representation
+- Logic Representation
+- Computer Architecture
+Quiz 2:
+- Linux Shell
+- Assembly Programming
+- Control Flow
+Quiz 3:
+- OS Concepts
+- Breadboards
+- Networking
+
+
+
 ## Grading
 
 ### Course Grade Breakdown
 
-- 30\% Homework
-- 20\% Quiz 1 (units 1-3)
-- 20\% Quiz 2 (units 4-6)
-- 20\% Quiz 3 (units 7-9)
+- 18\% Homework
+- 24\% Quiz 1 (units 1-3)
+- 24\% Quiz 2 (units 4-6)
+- 24\% Quiz 3 (units 7-9)
 - 10\% Project
 
 The final exam is basically a do-over for the quizzes. I'll keep whichever score is better
