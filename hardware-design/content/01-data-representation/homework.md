@@ -132,14 +132,6 @@ Start with the binary value: 0b1100100101100000
 
 ## Serialized Data
 
-The following data is a binary string. It's written in hex for brevity:
-```
-7B 22 69 64 22 3A 20 34 32 7D 00
-```
-
-1. Use an ASCII table to decode this data into human-legible text. What format is it?
-1. How many bytes does it take to store the above data? How does that compare to just storing the integer?
-1. Given the difference, why might you choose to store data this way rather than as an integer?
 
 Create a tiny 10 x 10 pixel image on your computer. Save it as a BMP or PNG. 
 

@@ -477,12 +477,6 @@ So what's the catch?
 - Can't express numbers exactly
 - Representation gaps between large numbers
 
-%        \item Convert 0b100110.10 from fixed-point binary to decimal.
-%        \item Convert 23.75 from decimal to fixed-point binary.
-%        \item Add fixed-point binary numbers 0b101101.01 + 0b010011.11. Convert to decimal to confirm your result.
-%        \item Show that the 16-bit floating point expression ${1 \; 01000 \; 1100000000}$ is equal to -3.5 in decimal.
-
-
 ### Characters and Strings
 
 - Each character is represented by a number
@@ -530,9 +524,6 @@ $$$
 ![example json](images/json-example)
 |||
 
-% ### Group Exercises
-% TODO: this
-
 ### Summary
 
 Binary integers are building blocks to express all sorts of data: 
@@ -543,8 +534,14 @@ Binary integers are building blocks to express all sorts of data:
 
 ### Group Work
 
-TODO
+Here is a sequence of characters, expressed as hex bytes:
+```
+7B 22 69 64 22 3A 20 34 32 7D 00
+```
 
+- Use an ASCII table to convert this to human-legible text
+- How many bytes did it take to express this value? How many bytes "should" it have taken?
+- Come up with three reasons you might choose to use such an inefficient data format
 
 ## Data Transformation
 
