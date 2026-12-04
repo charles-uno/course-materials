@@ -35,10 +35,10 @@ Course materials are broken down into nine units as follows:
 
 Your grade is determined as follows:
 
-- 30\% Homework
-- 20\% Exam 1 (units 1-3)
-- 20\% Exam 2 (units 4-6)
-- 20\% Exam 3 (units 7-9)
+- 18\% Homework
+- 24\% Exam 1 (units 1-3)
+- 24\% Exam 2 (units 4-6)
+- 24\% Exam 3 (units 7-9)
 - 10\% Project
 
 Grading scale:
