@@ -609,17 +609,14 @@ You'll work through an example in the homework. TLDR:
 - If that happens, encryption is broken. Anything sent over a network is pretty much public. Financial data, passwords, etc
 - As far as we know, nobody has done it yet
 
+### Order of Operations
+
+- If data has patterns, an attacker can look at those patterns to infer meaning
+- Encrypted data looks random. No patterns
+- Compress your data before you encrypt it
 
 
 
-
-
-
-### Entropy
-
-An attacker can look at patterns in your data to infer meaning. 
-
-Encrypted data looks like random junk
 
 
 ### Checksums
@@ -627,10 +624,11 @@ Encrypted data looks like random junk
 ### Hashing
 
 
+
+
+### Summary
+
+
+### Group Work
+
 TODO
-
-p, q are prime
-
-n = pq is part of your public key
-
-prime decomposition is unique. why is this secure? can't they just factor n into p, q?
