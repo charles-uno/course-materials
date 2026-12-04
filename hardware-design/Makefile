@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := all
-.PHONY: all clean tidy check syllabus project slides exams homework final
+.PHONY: all clean tidy check syllabus project slides decks exams homework final
 .SECONDARY:
 
 MD2TEX   := scripts/md2tex/md2tex.py
@@ -9,7 +9,10 @@ VARS2TEX := scripts/vars2tex.py
 VARS_TEX := templates/vars.gen.tex
 DOC_STY  := templates/course-doc.sty
 
-SLIDES_IMPORTS := $(patsubst %.md,%.gen.tex,$(sort $(wildcard content/*/slides.md)))
+SLIDES_SOURCES := $(sort $(wildcard content/*/slides.md))
+SLIDES_IMPORTS := $(patsubst %.md,%.gen.tex,$(SLIDES_SOURCES))
+DECK_CHAPTERS  := $(notdir $(patsubst %/,%,$(dir $(SLIDES_SOURCES))))
+DECK_PDFS      := $(addprefix artifacts/,$(addsuffix -slides.pdf,$(DECK_CHAPTERS)))
 
 HW_SOURCES  := $(sort $(wildcard content/*/homework.md))
 HW_CHAPTERS := $(notdir $(patsubst %/,%,$(dir $(HW_SOURCES))))
@@ -37,6 +40,7 @@ all: syllabus project slides exams homework
 syllabus: artifacts/syllabus.pdf
 project: artifacts/project.pdf
 slides: artifacts/slides.pdf
+decks: $(DECK_PDFS)
 exams: $(EXAM_PDFS)
 homework: $(HW_PDFS)
 
@@ -60,6 +64,12 @@ artifacts/project.pdf: templates/project.tex $(DOC_STY) $(VARS_TEX) content/proj
 
 artifacts/slides.pdf: templates/slides.tex templates/beamerthemegrape.sty $(SLIDES_IMPORTS)
 	@ $(TEX2PDF) $< && mkdir -p artifacts && mv templates/slides.pdf $@
+
+artifacts/%-slides.pdf: templates/%-slides.gen.tex templates/beamerthemegrape.sty content/%/slides.gen.tex
+	@ $(TEX2PDF) $< && mkdir -p artifacts && mv templates/$*-slides.pdf $@
+
+templates/%-slides.gen.tex: templates/deck.tex
+	@ sed -e 's|@@import_dir@@|../content/$*/|g' -e 's|@@chapter_num@@|$(word 1,$(subst -, ,$*))|g' $< > $@
 
 artifacts/exam1.pdf: templates/exam1.tex templates/exam-preamble.tex $(DOC_STY) $(VARS_TEX) $(EXAM1_IMPORTS)
 	@ $(TEX2PDF) $< && mkdir -p artifacts && mv templates/exam1.pdf $@

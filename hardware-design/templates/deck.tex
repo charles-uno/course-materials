@@ -1,0 +1,27 @@
+\documentclass{beamer}
+
+\date{\today}
+\author{Prof Charles Fyfe $\quad \cdot \quad$ Prof Melissa Lynn}
+\institute{St Olaf College}
+
+\usepackage{beamerthemegrape}
+\renewcommand{\TitleEyebrow}{Hardware Design (CSCI 241)}
+
+% subimport so we can use relative paths for images in MD files
+\usepackage{import}
+
+% Use the chapter's H1 as the deck title page (skipping the redundant H1 divider frame)
+\renewcommand{\Section}[1]{%
+  \title{@@chapter_num@@: #1}%
+  \titlepage%
+  \section{#1}%
+  \begin{frame}{Outline}%
+    \tableofcontents[currentsection,sectionstyle=hide,subsectionstyle=show/show/hide]%
+  \end{frame}%
+}
+
+\begin{document}
+
+\subimport{@@import_dir@@}{slides.gen.tex}
+
+\end{document}
