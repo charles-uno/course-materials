@@ -252,6 +252,7 @@ Please work together on the whiteboard:
 - Convert 183 to 8-bit binary
 - Convert 0xB7 to decimal
 - Convert 0b01101010 to hexadecimal
+- Convert $9 \times 7$ to binary, perform the multiplication, and convert back
 
 ## Negative Integers
 
@@ -299,10 +300,6 @@ For example:
 
 What happens if we negate zero?
 
-### Binary Subtraction
-
-TODO: this slide
-
 ### Overflow
 
 Overflow is important for two's complement. It ensures that positive zero and negative zero are the same. But it is also a constraint!
@@ -322,13 +319,26 @@ $$$
 $$$
 These are two's complement numbers. Convert them to decimal. What just happened?
 
+### Binary Subtraction
+
+In order to subtract two numbers, flip the sign on the second one.
+
+- Start with 27 - 8
+- Rewrite as 27 + (-8)
+- 27 is 0b00011011
+- 8 is 0b00001000
+- Flip the bits then add 1 so -8 is 0b11111000
+- Then add 0b00011011 + 0b11111000
+- Result is 0b100010011 (9 bits)
+- Throw away the overflow
+
 ### Group Work
 
-Let's perform 58 - 87 in binary:
+Let's perform 58 - 87 in two's complement binary:
 
 - Convert 58 to binary
 - Convert 87 to binary
-- Compute -87 in binary
+- Flip 87 to -87
 - Add 58 + (-87) in binary
 - Convert the result back to decimal
 
