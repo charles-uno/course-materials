@@ -24,6 +24,11 @@ TODO
 
 TODO
 
+### Group Work
+
+- Create a truth table for a two-bit multiplier
+- Figure out the circuit
+
 ## Control Circuits
 
 TODO
