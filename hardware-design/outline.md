@@ -1,4 +1,4 @@
-# Data Representation
+## Data Representation
 - Positive Integers
     - Decimal, binary, conversions, arithmetic, overflow, hex?
 - Negative Integers
