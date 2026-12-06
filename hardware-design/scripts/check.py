@@ -17,6 +17,10 @@ MISS = f"{RED}✗{RESET}"
 
 MAX_SEC_WIDTH = 34
 
+SUMMARY_RE = re.compile(r"\bsummary\b", re.IGNORECASE)
+DISCUSSION_RE = re.compile(r"\b(discussion|group|board\s+work)\b", re.IGNORECASE)
+READING_RE = re.compile(r"^\s*recommended\s+reading\s*:(.*)$", re.IGNORECASE)
+
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
@@ -57,6 +61,48 @@ def is_in_progress(body: str) -> bool:
             continue
         return False
     return True
+
+
+def parse_slides_in_section(body: str) -> list[tuple[str, str]]:
+    """Return list of (title, slide_body) for ### slides in a section body."""
+    lines = body.splitlines(keepends=True)
+    positions: list[tuple[int, str]] = []
+    for i, line in enumerate(lines):
+        m = re.match(r"^###\s+(.+)$", line.strip())
+        if m:
+            positions.append((i, m.group(1).strip()))
+    slides: list[tuple[str, str]] = []
+    for idx, (line_no, title) in enumerate(positions):
+        end_line = positions[idx + 1][0] if idx + 1 < len(positions) else len(lines)
+        slides.append((title, "".join(lines[line_no + 1 : end_line])))
+    return slides
+
+
+def check_tail_slide(
+    tail: list[tuple[str, str]], pattern: re.Pattern[str]
+) -> str:
+    matches = [body for title, body in tail if pattern.search(title)]
+    if not matches:
+        return MISS
+    if any(is_in_progress(b) for b in matches):
+        return WIP
+    return OK
+
+
+def check_recommended_reading(body: str) -> str:
+    matches = []
+    for line in body.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("%"):
+            continue
+        m = READING_RE.match(stripped)
+        if m:
+            matches.append(m.group(1).strip())
+    if not matches:
+        return MISS
+    if any(not text or "TODO" in text for text in matches):
+        return WIP
+    return OK
 
 
 def parse_md_sections(md_path: str) -> tuple[dict[int, list[str]], dict[tuple[int, str], str]]:
@@ -137,18 +183,22 @@ def main() -> int:
         dir_name = os.path.basename(ch_dir) if ch_dir else expected_name
         resolved.append((title, sections, ch_dir, exact, expected_name, dir_name))
 
-    dir_width = max((len(r[5]) for r in resolved), default=0)
+    dir_width = max((len(r[5]) for r in resolved), default=len("Chapter"))
     sec_width = min(
         MAX_SEC_WIDTH,
-        max((len(s) for _, secs, *_ in resolved for s in secs), default=0),
+        max((len(s) for _, secs, *_ in resolved for s in secs), default=len("Section")),
     )
+
+    cols = [("slides", 7), ("sum", 4), ("disc", 5), ("hw", 3), ("read", 5), ("exam", 4)]
+    col_header = " ".join(name.ljust(w) for name, w in cols)
+    print(f"{BOLD}{'Chapter'.ljust(dir_width)}  {'Section'.ljust(sec_width)}  {col_header}{RESET}")
 
     for title, sections, ch_dir, exact, expected_name, dir_name in resolved:
         norm_title = normalize(title)
         if ch_dir is None:
-            print(f"{RED}{expected_name}: directory missing{RESET}")
+            print(f"{RED}{expected_name}: directory missing{RESET}\n")
             missing_chapters += 1
-            missing_items += len(sections) * 3
+            missing_items += len(sections) * len(cols)
             total_sections += len(sections)
             continue
 
@@ -161,12 +211,13 @@ def main() -> int:
         by_level = {k: parsed[k][0] for k in files}
         bodies = {k: parsed[k][1] for k in files}
 
-        prefix = f"{dir_name}:".ljust(dir_width + 1)
+        ch_col = dir_name.ljust(dir_width)
         for sec in sections:
             total_sections += 1
             norm_sec = normalize(sec)
             statuses = {}
             sec_ok = True
+            matched: dict[str, list[str]] = {}
             for key in ("slides", "hw", "exam"):
                 _, lvls = files[key]
                 matched_bodies = [
@@ -174,6 +225,7 @@ def main() -> int:
                     for lvl in lvls
                     if (lvl, norm_sec) in bodies[key]
                 ]
+                matched[key] = matched_bodies
                 if not matched_bodies:
                     statuses[key] = MISS
                     sec_ok = False
@@ -184,13 +236,32 @@ def main() -> int:
                     wip_items += 1
                 else:
                     statuses[key] = OK
+
+            tail = parse_slides_in_section("".join(matched["slides"]))[-2:] if matched["slides"] else []
+            for col, regex in (("sum", SUMMARY_RE), ("disc", DISCUSSION_RE)):
+                st = check_tail_slide(tail, regex)
+                statuses[col] = st
+                if st == MISS:
+                    sec_ok = False
+                    missing_items += 1
+                elif st == WIP:
+                    sec_ok = False
+                    wip_items += 1
+
+            read_st = check_recommended_reading("".join(matched["hw"])) if matched["hw"] else MISS
+            statuses["read"] = read_st
+            if read_st == MISS:
+                sec_ok = False
+                missing_items += 1
+            elif read_st == WIP:
+                sec_ok = False
+                wip_items += 1
+
             if sec_ok:
                 covered_sections += 1
             label = truncate(sec, sec_width).ljust(sec_width)
-            print(
-                f"{prefix} {label}  "
-                f"slides{statuses['slides']}  hw{statuses['hw']}  exam{statuses['exam']}"
-            )
+            cells = " ".join(statuses[name] + " " * (w - 1) for name, w in cols)
+            print(f"{ch_col}  {label}  {cells}")
 
         expected_norm = {normalize(s) for s in sections}
         unexpected_in = []
@@ -209,8 +280,8 @@ def main() -> int:
             print(f"{YELLOW}NOTE: unexpected sections in {', '.join(unexpected_in)}{RESET}")
         if not exact:
             print(f"{YELLOW}NOTE: {dir_name} expected to be named {expected_name}{RESET}")
+        print()
 
-    print()
     print(
         f"{BOLD}Summary:{RESET} {covered_sections}/{total_sections} sections done "
         f"({missing_chapters} missing chapter dirs, {missing_items} missing, "
