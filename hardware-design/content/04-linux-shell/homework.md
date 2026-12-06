@@ -11,6 +11,10 @@ Please read [this resource](https://missing.csail.mit.edu/2020/course-shell/) ab
 
 
 
+Read Section 17.1 in Dive Into Systems
+
+probably more stuff from that chapter too
+
 
 
 

@@ -526,7 +526,7 @@ $$$
 
 ### Summary
 
-Binary integers are building blocks to express all sorts of data: 
+Binary integers are building blocks to encode all sorts of data: 
 
 - We can approximate decimals as fractions, then express fractions in terms of integers
 - We can express sound and color as sequences of integers
@@ -545,23 +545,34 @@ Here is a sequence of characters, expressed as hex bytes:
 
 ## Data Transformation
 
+### Now What?
+
+You have a bunch of ones and zeroes which represent something. Now what?
+
+- Compression: use patterns to shrink the data into fewer bits
+- Encryption: scramble the data so it can be transmitted privately over a public network
+- Hashing: create a fingerprint to identify exact matches
+
+We'll go through these in order. 
+
 ### Repetitive Data
 
 - How would you feel if I asked you to get out a sheet of paper and write down the alphabet 100 times?
 - Does this seem like a good use of time? Does it seem like a good use of paper?
-- How do we feel about using a computer to write and store repetitive data? 
+- Computers run into situations like this all the time.
 
 ### Compression
 
 - Instead of literally writing down the alphabet 100 times, you can write: "the alphabet 100 times"
-- Now you have the same information expressed much more efficiently
+- You have identified a pattern in the data, and used that pattern to express the same information more concisely
 - Computers do this too. It's called **compression**
 
 ### Compression \& Entropy
 
 - Compression works by identifying patterns in the data, then swapping out the pattern for shorthand
-- Data with lots of patterns is easier to compress
-- Data with few patterns is hard to compress
+- Examples: run length encoding, dictionary encoding
+- Data with obvious patterns in easy to compress
+- Data with fewer patterns is harder to compress
 - You may also see the term **entropy**, meaning "randomness" or "disorder"
 
 ### Space/Time Complexity
@@ -569,7 +580,7 @@ Here is a sequence of characters, expressed as hex bytes:
 - Some patterns are obvious. Some aren't
 - If you spend more time looking for patterns, you will probably find them
 - More effort up front allows you to compress the same data into fewer bytes
-- Eventually you will spend a lot of time looking for a pattern that saves you very little
+- Eventually you hit diminishing returns. Lots of work to find a pattern that saves you little
 - Are you willing to wait twice as long to make your data 10\% smaller? How about 1\% smaller?
 
 ### Lossy vs Lossless
@@ -597,9 +608,9 @@ Here is a sequence of characters, expressed as hex bytes:
 You'll work through an example in the homework. TLDR:
 
 - Choose two very large prime numbers $q$ and $q$
-- The product $pq$ is your public key. You can share this with anyone
+- The product $pq$ is your *public* key. You can share this with anyone
 - People can use your public key to encrypt data to send to you
-- You use your private key to decrypt it
+- The data can only be decrypted using your *private* key
 - Prime factorization is unique! In theory, anyone could figure out $p$ and $q$ from your public key. But factoring large numbers takes a long time
 
 ### What about AI and quantum computing?
@@ -615,13 +626,20 @@ You'll work through an example in the homework. TLDR:
 - Encrypted data looks random. No patterns
 - Compress your data before you encrypt it
 
+### Hashing
+
+
+
+
 
 
 
 
 ### Checksums
 
-### Hashing
+cryptographic hashes don't want to be too fast
+
+checksums want to be extremely fast
 
 
 

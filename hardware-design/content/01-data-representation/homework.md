@@ -132,7 +132,6 @@ Start with the binary value: 0b1100100101100000
 
 ## Serialized Data
 
-
 Create a tiny 10 x 10 pixel image on your computer. Save it as a BMP or PNG. 
 
 1. How many bytes of data do you need to express this image? Note: it probably uses 24-bit color. 
@@ -141,11 +140,21 @@ Create a tiny 10 x 10 pixel image on your computer. Save it as a BMP or PNG.
 
 # Data Transformation
 
+Classify each example as *compression*, *encryption*, or *hashing*. 
+
+- Checking a downloaded file to see if it exactly matches a list of known malicious programs
+- Checking if two 50GB backups are identical without transmitting all that data over the network
+- Squishing a bunch of files into a ZIP archive
+- VPN -- wrapping your data in a private "envelope" before sending it over the public internet on its way to your private network
+- Ransomware -- Malicious software that scrambles a victim's files until unlocked by a key
+- Checking if a password is (probably) correct without exposing its actual value
+
 ## Compression
 
-TODO
-
-
+1. Get a JPG image. Any image is fine as long as it's not blank. 
+1. Open the image and save it as a PNG. What do you notice?
+1. Open the PNG and save it as a JPG. Careful not to overwrite the original. Compare it to the original image. What do you notice?
+1. Repeat the cycle again. What do you notice?
 
 ## Encryption
 
@@ -158,7 +167,7 @@ Person A: create your public and private keys
 4. Choose a prime number $e < \lambda$
 5. Find a value $d$ such that $e \cdot d \equiv 1 \pmod{\lambda}$. Keep $d$ secret
 2. Compute $n = pq$
-6. Share $n$ and $e$ with person B. These two values make up your public key
+6. Share $n$ and $e$ with person B. These two values make up your public key. Anyone can see this key and use it to send encrypted messages to you
 
 Person B: encrypt a message for person A using their public key
 
@@ -166,9 +175,26 @@ Person B: encrypt a message for person A using their public key
 2. Compute $c = m^e \pmod{n}$
 3. Share $c$ (your encrypted number) with person A
 
+Person C: break the encryption
+
+1. Determine the prime factors $p$ and $q$ of $n$ (which is part of the public key that anyone can see)
+1. You also have $e$ from the public key
+2. Repeat the steps above to compute $\lambda$ and then $d$
+1. Compute $m = c^d \pmod{n}$
+
+
+
+
 Person A: decrypt the message using your private key
 
 1. Compute $m = c^d \pmod{n}$
 1. Confirm with your partner that you have correctly decrypted their value
 
 
+
+
+
+## Hashing
+
+
+## Checksums

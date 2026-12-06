@@ -18,6 +18,15 @@ date: March 1, 2027
 
 ## Control Circuits
 
+
+TODO: latch image
+
+1. What is this circuit?
+1. Describe its behavior. What happens when the input voltages are switched on and off?
+1. What it is used for?
+
+
+
 TODO
 
 $$$
