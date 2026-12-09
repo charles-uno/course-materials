@@ -177,13 +177,10 @@ Person B: encrypt a message for person A using their public key
 
 Person C: break the encryption
 
-1. Determine the prime factors $p$ and $q$ of $n$ (which is part of the public key that anyone can see)
+1. Determine the prime factors $p$ and $q$ of $n$ (which is part of the public key that anyone can see). Why is this possible for you but not a problem in general?
 1. You also have $e$ from the public key
 2. Repeat the steps above to compute $\lambda$ and then $d$
 1. Compute $m = c^d \pmod{n}$
-
-
-
 
 Person A: decrypt the message using your private key
 

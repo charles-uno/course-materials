@@ -332,6 +332,13 @@ In order to subtract two numbers, flip the sign on the second one.
 - Result is 0b100010011 (9 bits)
 - Throw away the overflow so result is 0b00010011 (aka 19)
 
+### Summary
+
+- We can use two's complement to express negative integers in binary
+- Addition and subtraction work normally
+- Be mindful of overflow
+- To flip sign, flip all the bits and add 1
+
 ### Group Work
 
 Let's perform 58 - 87 in two's complement binary:
@@ -628,8 +635,10 @@ You'll work through an example in the homework. TLDR:
 
 ### Hashing
 
+TODO
 
 
+### Password Collisions
 
 
 
@@ -644,9 +653,15 @@ checksums want to be extremely fast
 
 
 
+
+
+
 ### Summary
 
-TODO
+- Lossless compression: use patterns to express data in fewer bits. Reversible
+- Lossy compression: use patterns to express data in *way* fewer bits. Irreversible
+- Encryption: scramble data so it looks random to attackers. Reversible with a secret key
+- Hashing: create a fingerprint to check for matches without the original value. Irreversible
 
 ### Group Work
 
