@@ -499,7 +499,7 @@ $$$
 
 ### Character Encodings
 
-- ASCII strictly uses one byte per character
+- ASCII strictly uses one byte (8 bits) per character
 - Unicode uses 1-4 characters per bit
 - How does that work?
 
@@ -605,19 +605,19 @@ We'll go through these in order.
 
 ### Compression \& Encryption
 
-- Compression allows you to express your information in fewer bits
+- Compression allows us to express information in fewer bits
 - If we send those bits over a WiFi network, anyone nearby can see them and uncompress them
 - In order to keep our data private, we must **encrypt** it
-- Encrypted data looks random until decrypted by the correct key
+- Encrypted data looks random until decrypted by the secret key
 
 ### How does encryption work?
 
 You'll work through an example in the homework. TLDR:
 
-- Choose two very large prime numbers $q$ and $q$
-- The product $pq$ is your *public* key. You can share this with anyone
+- Choose two very large prime numbers $q$ and $q$. This is your private key. Keep it secret
+- The product $pq$ is your public key. You can share this with anyone
 - People can use your public key to encrypt data to send to you
-- The data can only be decrypted using your *private* key
+- The data can only be decrypted using your private key
 - Prime factorization is unique! In theory, anyone could figure out $p$ and $q$ from your public key. But factoring large numbers takes a long time
 
 ### What about AI and quantum computing?
@@ -627,41 +627,61 @@ You'll work through an example in the homework. TLDR:
 - If that happens, encryption is broken. Anything sent over a network is pretty much public. Financial data, passwords, etc
 - As far as we know, nobody has done it yet
 
+![Bitcoin value drops sharply in response to AI encryption rumors](images/bitcoin-panic.png)
+
 ### Order of Operations
 
-- If data has patterns, an attacker can look at those patterns to infer meaning
-- Encrypted data looks random. No patterns
-- Compress your data before you encrypt it
+- Encrypted data looks random. No patterns, so an attacker has no way to infer meaning
+- Compression doesn't do much for random data. Compression algorithms need patterns
+- Compress your data before you encrypt it!
 
 ### Hashing
 
-TODO
+- Compression is about efficiency
+- Encryption is about security
+- Hashing does a little bit of both
 
+### Hash = Fingerprint
+
+- SHA-256 is a hash algorithm. There are others
+- You can compute the SHA-256 hash of any file. Output is always 256 bits (often shown as 64 hex nibbles)
+- If you change even a single bit in that file, the hash will change
+- Collisions exist, but they're pretty much impossible to find on purpose
+
+![screenshot of computing sha-256 hashes](images/sha256-examples.png)
+
+### Why is hashing useful?
+
+You tell me
+
+### Why is hashing useful?
+
+- Check if two files are identical without copying lots of data
+- Confirm that content was not manipulated in transit
+- Passwords! Store the hash. Never store the original
 
 ### Password Collisions
 
-
-
-
+- SHA-256 output is 256 bits. Total of $2^{256}$ possible combinations
+- That is a huge huge number, but the total number of possible files is much larger
+- That means collisions exist! There are many ways to get the same hash
+- For secure hash algorithms, it's basically impossible to do it on purpose
 
 ### Checksums
 
-cryptographic hashes don't want to be too fast
+- A checksum is a fast, non-secure hash
+- Meant to catch typos or flipped bits
+- Example: the last digit of your credit card!
 
-checksums want to be extremely fast
-
-
-
-
-
-
+![Illustration of the Luhn algorithm](images/luhn-algorithm-sciam.png)
 
 ### Summary
 
 - Lossless compression: use patterns to express data in fewer bits. Reversible
-- Lossy compression: use patterns to express data in *way* fewer bits. Irreversible
+- Lossy compression: use patterns to express data in *way* fewer bits. Sorta reversible (data is lost at the margins)
 - Encryption: scramble data so it looks random to attackers. Reversible with a secret key
 - Hashing: create a fingerprint to check for matches without the original value. Irreversible
+- Checksum: fast hash to catch typos. Irreversible
 
 ### Group Work
 

@@ -32,21 +32,22 @@
 \usepackage{enumitem}
 \setlist[enumerate]{itemsep=2.5in}
 
+
+\newcommand{\scoreboxes}{
+{\small 
+$\square$ You have demonstrated proficiency. Full credit. Well done! \\
+$\square$ You have shown partial proficiency. Half credit. Please try again on the final \\
+$\square$ You have not yet demonstrated proficiency. Please try again on the final
+}
+}
+
+
 \newcommand{\standardsfooter}{
 \vfill
 \rule[1ex]{\textwidth}{.1pt}
 $\square$ You have demonstrated proficiency. Full credit. Well done! \\
-$\square$ You are close! Half credit. Revise within a week for full credit \\
 $\square$ You have shown partial proficiency. Half credit. Please try again next time \\
 $\square$ You have not yet demonstrated proficiency. Please try again next time
-}
-
-\newcommand{\standardsfooterNoRevision}{
-\vfill
-\rule[1ex]{\textwidth}{.1pt}
-$\square$ You have demonstrated proficiency. Full credit. Well done! \\
-$\square$ You have shown partial proficiency. Half credit\\
-$\square$ You have not demonstrated proficiency
 }
 
 \newcommand{\testrules}{

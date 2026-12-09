@@ -1,6 +1,7 @@
-title: Logic Representation
-date: March 1, 2027
+
 ---
+
+# Logic Representation
 
 ## Truth Tables
 
