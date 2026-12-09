@@ -33,6 +33,17 @@
 \setlist[enumerate]{itemsep=2.5in}
 
 
+\newcommand{\scoredsubsection}[1]{%
+  \par\addvspace{1.2\baselineskip}%
+  \noindent\makebox[\linewidth][s]{%
+    {\usekomafont{disposition}\usekomafont{subsection}#1}\hfill
+    {\normalfont\normalsize\sffamily\color{black!75}%
+      Score:\;\underline{\hspace{2.2em}}\;/\;\SectionMaxScore}%
+  }\par\nobreak\vspace{3pt}%
+  {\color{AccentColor!45}\hrule height 0.6pt}%
+  \par\nobreak\vspace{0.35\parskip}%
+}
+
 \newcommand{\scoreboxes}{
 {\small 
 $\square$ You have demonstrated proficiency. Full credit. Well done! \\

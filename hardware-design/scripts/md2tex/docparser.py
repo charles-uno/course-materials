@@ -202,7 +202,11 @@ class SectionBase(DocElement):
 
     def __init__(self, raw, **kwargs):
         title, contents = self.get_title_and_contents(raw)
-        self._params = {"title": title, "beamer": kwargs.get("beamer", False)}
+        self._params = {
+            "title": title,
+            "beamer": kwargs.get("beamer", False),
+            "scores_on_h2": kwargs.get("scores_on_h2", False),
+        }
         self._children = self.get_children(contents, **kwargs)
 
     @property
@@ -262,6 +266,8 @@ class Subsection(SectionBase):
     def to_tex(self) -> str:
         if self._is_beamer:
             return "\n\\Subsection{" + self._title + "}\n" + self._children_to_tex()
+        elif self._params.get("scores_on_h2"):
+            return "\n\\scoredsubsection{" + self._title + "}\n" + self._children_to_tex()
         else:
             return "\n\\subsection{" + self._title + "}\n" + self._children_to_tex()
 
