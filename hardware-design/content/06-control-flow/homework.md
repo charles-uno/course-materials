@@ -3,6 +3,35 @@
 
 # Control Flow
 
+## Conditionals
+
+Recommended reading: sections 9.4, 9.4.1, and 9.4.2 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+
+TODO
+
+## Loops
+
+Recommended reading: section 9.4.3 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+
+TODO
+
+## Functions
+
+Recommended reading: section 9.5 from [Dive Into Systems](https://diveintosystems.org/book/index.html). You can skim over anything talking about a stack frame -- we'll circle back to that
+
+TODO
+
+## Stack Frames
+
+Recommended reading: section 9.5 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+
+TODO
+
+
+
+
+
+
 Do all coding for this assignment in the directory `HD/control-flow`. Submit via `csgit`. Submit notes, screenshots, and scans via Moodle.
 
 Please work on your own, then compare your results with at least two of your peers. If you find nontrivial differences, talk them out until everyone is on the same page.

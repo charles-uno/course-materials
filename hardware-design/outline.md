@@ -48,11 +48,11 @@
 - IO using printf and scanf
 - Automated Testing
 ## Control Flow
-- Comparison & Conditionals
+- Conditionals
 - Loops
-- Function Calls
+- Functions
     - (`BL`, `RET`)
-- Stack frames
+- Stack Frames
 ## OS Concepts
 - Booting
 - Processes
