@@ -54,13 +54,10 @@
     - (`BL`, `RET`)
 - Stack frames
 ## OS Concepts
-- Booting, kernel, system calls
-- Process life cycle
-- Concurrency vs parallelism
-    - generalize the idea of context switching
-- Cores, processes, threads
-    - and hyperthreading
-    - pthreads timing data
+- Booting
+- Processes
+- Concurrency
+- Parallelism
 ## Breadboards
 - Resistors
     - Water analogy, series, parallel

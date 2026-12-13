@@ -3,9 +3,34 @@
 
 # OS Concepts
 
-## Reading
+## Booting
 
-Read the Introduction to Chapter 13, and Sections 13.1 and 13.2 of the textbook [Dive Into Systems](https://diveintosystems.org), before starting this assignment. 
+Recommended reading: section 13.1 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+
+TODO
+
+## Processes
+
+Recommended reading: sections 13.2 and 13.3 from [Dive Into Systems](https://diveintosystems.org/book/index.html). Don't worry about 13.2.1; we'll come back to that
+
+TODO
+
+## Concurrency
+
+Recommended reading: section 13.2.1 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+
+TODO
+
+## Parallelism
+
+Recommended reading: sections 14.1 through 14.5 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+
+TODO
+
+
+
+
+
 
 ## Operating System Basics
 
