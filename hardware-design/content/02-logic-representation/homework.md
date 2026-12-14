@@ -2,11 +2,7 @@ title: Logic Representation
 date: 25 February, 2027
 ---
 
-# Truth Tables
-
-TODO
-
-# Logic Circuits
+# Logic Gates
 
 Recommended reading: section 5.3 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
 

@@ -17,12 +17,6 @@ TODO
 
 ## Functions
 
-Recommended reading: section 9.5 from [Dive Into Systems](https://diveintosystems.org/book/index.html). You can skim over anything talking about a stack frame -- we'll circle back to that
-
-TODO
-
-## Stack Frames
-
 Recommended reading: section 9.5 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
 
 TODO

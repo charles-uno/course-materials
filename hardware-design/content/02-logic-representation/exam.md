@@ -3,13 +3,10 @@
 
 # Logic Representation
 
-## Truth Tables
+## Logic Gates
 
 1. Make a truth table for the boolean function $f(A,B,C) = (A\textrm{ xor }B)\textrm{ and }(\textrm{not }C)$.
 1. Let `g(A, B, C)` be true if at least two of the inputs (`A`, `B`, `C`) are false. Write `g` in terms of the basic boolean functions `AND`, `OR`, `NOT`, `NAND`, `NOR`, and/or `XOR`. 
-
-## Logic Circuits
-
 4. Draw a logic circuit with two 1-bit inputs, $A$ and $B$. There should be one 1-bit output, $C$, which is what we get if we flip the bits of $A$ and $B$, and then multiply the flipped bits.
     For example, if $A=1$ and $B=1$, the flipped bits would both be $0$, and their product would be $0$.
 

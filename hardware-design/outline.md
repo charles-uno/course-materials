@@ -9,9 +9,8 @@
 - Data Transformation
     - Hashing, checksums, compression, space-time complexity tradeoff, lossy vs lossless, encryption
 ## Logic Representation
-- Truth Tables
-    - Boolean logic, operators
-- Logic Circuits
+- Logic Gates
+    - Truth Tables, boolean logic, operators
     - Logic gates, functional completeness, multiple inputs/outputs
 - Math Circuits
     - Addition, multiplication, comparison
@@ -52,7 +51,7 @@
 - Loops
 - Functions
     - (`BL`, `RET`)
-- Stack Frames
+    - Stack frames
 ## OS Concepts
 - Booting
 - Processes
