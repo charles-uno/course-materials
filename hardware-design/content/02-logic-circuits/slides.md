@@ -49,7 +49,7 @@ We are going to be writing these over and over. To save some ink:
 - Not A is written $\LogicNot{A}$
 - A and B is written $\LogicAnd{A}{B}$
 - A or B is written $\LogicOr{A}{B}$
-- A xor B is $\LogicXor{A}{B}$
+- A xor B is written $\LogicXor{A}{B}$
 - A nand B is written $\LogicNand{A}{B}$
 - A nor B is written $\LogicNor{A}{B}$
 - A xnor B is written $\LogicXnor{A}{B}$
@@ -258,6 +258,7 @@ $$$
 $$$
 
 ### Understanding a Logic Circuit
+
 We can work from left to right, making note of what each gate does
 $$$
 	\begin{tikzpicture}
@@ -317,6 +318,7 @@ $$$
 | 0 | 0 | 0               | 1                 | 0 |
 
 ### Drawing a Logic Circuit
+
 Similarly, if we have a logical expression, we can draw it as a diagram from right to left.
 $$$
 \begin{tikzpicture}
@@ -329,6 +331,7 @@ $$$
 $$$
 
 ### Drawing a Logic Circuit
+
 $$$
 	\begin{tikzpicture}
 		% Paths, nodes and wires:
@@ -344,6 +347,7 @@ $$$
 $$$
 
 ### Drawing a Logic Circuit
+
 $$$
 	\begin{tikzpicture}
 		% Paths, nodes and wires:
@@ -363,6 +367,7 @@ $$$
 $$$
 
 ### Drawing a Logic Circuit
+
 $$$
 	\begin{tikzpicture}
 		% Paths, nodes and wires:
@@ -401,8 +406,18 @@ $$$
 
 |||
 
-% ### Group Exercises
-% TODO: this
+### Summary
+
+- Boolean logic uses only true and false
+- Boolean functions: NOT, AND, OR, XOR, NAND, NOR, XNOR
+- Multiple boolean functions can be combined into a boolean expression
+- Boolean expressions can be drawn as logic circuits. Each boolean function becomes a logic gate
+
+### Group Work
+
+Determine the truth table and logic circuit for $f$.
+
+$f(A,B,C) = (A\textrm{ xor }B)\textrb{ and not }(B\textrm{ and }C)$
 
 ## Control Circuits
 
