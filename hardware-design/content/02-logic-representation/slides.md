@@ -1,7 +1,9 @@
 beamer: true
 ---
 
-# Logic Representation
+# Logic Circuits
+
+## Boolean Logic
 
 ### What does boolean mean?
 	

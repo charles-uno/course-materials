@@ -1,8 +1,8 @@
-title: Logic Representation
+title: Logic Circuits
 date: 25 February, 2027
 ---
 
-# Logic Gates
+# Boolean Logic
 
 Recommended reading: section 5.3 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
 

@@ -8,14 +8,10 @@
     - ASCII and unicode, sound, color, images, video, HTML, JSON, Thrift?
 - Data Transformation
     - Hashing, checksums, compression, space-time complexity tradeoff, lossy vs lossless, encryption
-## Logic Representation
-- Logic Gates
-    - Truth Tables, boolean logic, operators
-    - Logic gates, functional completeness, multiple inputs/outputs
+## Logic Circuits
+- Boolean Logic
 - Math Circuits
-    - Addition, multiplication, comparison
 - Control Circuits
-    - Multiplexer, latch
 ## Computer Architecture
 - Von Neumann Architecture
     - CPU, ALU, registers, memory, busses, IO

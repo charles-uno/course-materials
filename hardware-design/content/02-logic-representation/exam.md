@@ -1,9 +1,9 @@
 
 ---
 
-# Logic Representation
+# Logic Circuits
 
-## Logic Gates
+## Boolean Logic
 
 1. Make a truth table for the boolean function $f(A,B,C) = (A\textrm{ xor }B)\textrm{ and }(\textrm{not }C)$.
 1. Let `g(A, B, C)` be true if at least two of the inputs (`A`, `B`, `C`) are false. Write `g` in terms of the basic boolean functions `AND`, `OR`, `NOT`, `NAND`, `NOR`, and/or `XOR`. 
