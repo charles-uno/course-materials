@@ -16,7 +16,7 @@ Complete this work by by hand on paper. Submit a *legible* scan for grading.
 1. Show that `A xor (A and B) = A and (not B)` by creating two truth tables, one for each side of the equation, and verifying that the (final) columns are identical.
 1. Show that `A nand B = (not A) or (not B)` by creating two truth tables, one for each side of the equation, and verifying that the (final) columns are identical.
 1. Create a truth table for the boolean function: `f(A, B, C) = (A xor B) or (B and C)`. Use two helper columns that make sense.
-1. Use truth tables to show that the two boolean expressions are equal: `A and (B or C) = (A and B) or (A and C)`
+1. Use truth tables to show that the two boolean expressions are equal: `A and (B or C)` vs `(A and B) or (A and C)`
 1. Use truth tables to determine whether the following is true for all A, B, C: `(A nand B) nand C = A nand (B nand C)`
 
 ## Circuitverse
@@ -39,6 +39,8 @@ For each of the following circuits, do the following:
 - Determine the boolean expression for each output bit. Use input bits and the boolean functions (AND, OR, NOT, XOR, NAND, NOR, XNOR)
 - Draw the logic circuit
 
+Circuits:
+
 1. A one-bit adder. Input bit `A` is a one-bit integer. Input `B` is another one-bit integer. Output `S` is their sum. Output `C` is the carry-out in the event of an overflow.
 1. A two-bit adder. Inputs bits are `A`, `B`, `C`, and `D`. Output bits `P`, `Q`, and `R`. Compute `0bAB + 0bCD = 0bPQR`
 1. A one-bit multiplier. Inputs `A` and `B`, output `M`
@@ -55,7 +57,6 @@ These are the same circuits from above. Take your pencil-and-paper work from abo
 1. A two-bit multiplier
 1. A circuit to flip the sign of a four-bit two's complement integer
 
-
 # Control Circuits
 
 Recommended reading: section 5.4.2 and 5.4.3 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
@@ -66,6 +67,8 @@ For each of the following circuits, do the following:
 - Write out the truth table. List all output bits for each combination of input bits.
 - Determine the boolean expression for each output bit. Use input bits and the boolean functions (AND, OR, NOT, XOR, NAND, NOR, XNOR)
 - Draw the logic circuit
+
+Circuits:
 
 1. A one-bit multiplexer. Input bits `A`, `B`, and `S`. Output bit `E`. When `S=1`, `E` matches `A`. Otherwise, `E` matches `B`
 1. A two-bit multiplexer. Input bits are `A`, `B`, `C`, `D`, and `S`. Output bits are `E` and `F`. When `S=1`, `EF` matches `AB`. Otherwise, `EF` matches `CD`
