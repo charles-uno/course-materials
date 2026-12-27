@@ -1,2 +1,0 @@
-NAME="alice"
-echo "Hello, $NAME"

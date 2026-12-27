@@ -11,37 +11,6 @@ beamer: true
 - This is convenient for computers that can only store 1 (on) and 0 (off).
 - Complex logic becomes possible when multiple boolean values are used togather.
 
-
-
-
-## Truth Tables
-
-TODO
-
-## Logic Circuits
-
-TODO
-
-## Math Circuits
-
-TODO
-
-### Group Work
-
-- Create a truth table for a two-bit multiplier
-- Figure out the circuit
-
-## Control Circuits
-
-TODO
-
-
-
-
-
-
-## Boolean Functions
-
 ### Truth Tables
 
 A boolean function takes boolean input(s) and produces a boolean output. In order to see all the inputs and outputs, we can write a truth table. For example:
@@ -86,11 +55,6 @@ We are going to be writing these over and over. To save some ink:
 - A xnor B is written $\LogicXnor{A}{B}$
 	
 Heads up: you may see different symbols elsewhere!
-
-% ### Group Exercises
-% TODO: this
-
-## Boolean Expressions
 
 ### Putting Boolean Functions Together
 
@@ -144,12 +108,8 @@ Then finally we can write the truth table for the whole expression:
 | 0 | 1 | 1               | 1                 | 1         |
 | 0 | 0 | 0               | 1                 | 0         |
 
-% ### Group Exercises
-% TODO: this
-
-## Logic Gates
-
 ### Logic Gates
+
 Logic gates are the same thing as boolean functions. But instead of writing them as a word or symbol, we draw them like a flow chart.
 
 ### Boolean Operators: NOT
@@ -243,10 +203,6 @@ Truth table:
 | 1 | 0 |       1            |       0            |
 | 1 | 1 |       0            |       1            |
 
-% ### Group Exercises
-% TODO: this
-
-## Logic Circuits
 
 ### Multiple Gates Together
 

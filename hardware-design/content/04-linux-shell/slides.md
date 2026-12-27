@@ -234,7 +234,7 @@ echo "Hello, $NAME"
 ```
 (Watch out: no spaces around `=` in bash!)
 
-### What is `$PATH`?
+### What is \texttt{\$PATH}?
 
 When you type `ls`, how does the shell know where the `ls` program lives?
 
@@ -353,7 +353,7 @@ ssh alice@server.example.edu
 - Once connected, every command you type runs on the **remote CPU** against the **remote filesystem**
 - Type `exit` to close the connection and return to your local machine
 
-### Copying Files: `scp` vs. `rsync`
+### Copying Files: \texttt{scp} vs. \texttt{rsync}
 
 How do you move files between your machine and a remote machine?
 
@@ -368,7 +368,7 @@ How do you move files between your machine and a remote machine?
   - Only transfers files (and parts of files) that actually **changed**
   - Great for backups and keeping local/remote folders in sync
 
-### Archiving with `tar`
+### Archiving with \texttt{tar}
 
 Sometimes it's easier to bundle a whole directory into a single compressed file before transferring or backing it up:
 
