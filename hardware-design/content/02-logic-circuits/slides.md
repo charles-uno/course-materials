@@ -417,13 +417,148 @@ $$$
 
 Determine the truth table and logic circuit for $f$.
 
-$f(A,B,C) = (A\textrm{ xor }B)\textrb{ and not }(B\textrm{ and }C)$
+$f(A,B,C) = (A\textrm{ xor }B)\textrm{ and not }(B\textrm{ and }C)$
+
+## Math Circuits
+
+### Why Circuits?
+
+Drawing a logic circuit seems like a lot more work than just writing out the boolean expression
+
+### Why Circuits
+
+- Boolean expressions are awkward if we want multiple outputs
+- We can build logic using electronic components
+- Drawing is fun
+
+### Arithmetic with Circuits
+	
+- Let's say A and B are a pair of one-bit binary numbers
+- Can we build a circuit to add them?
+- Let's start with a truth table
+	
+### Arithmetic with Circuits
+
+The four possible cases are:
+
+- `0b0 + 0b0 = 0b00`
+- `0b1 + 0b0 = 0b01`
+- `0b0 + 0b1 = 0b01`
+- `0b1 + 0b1 = 0b10`
+	
+Which we can write as a truth table:
+
+| A | B | C | D |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+Where A and B are the input bits, C and D are the digits of the result
+
+### Arithmetic with Circuits
+
+The four possible cases are:
+	
+- `0b0 + 0b0 = 0b00`
+- `0b1 + 0b0 = 0b01`
+- `0b0 + 0b1 = 0b01`
+- `0b1 + 0b1 = 0b10`
+	
+Which we can write as a truth table:
+
+| A | B | C | D |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+What is the logical expression for C? How about D?
+
+Let's draw the expression
+
+### The Half Adder
+
+Why might this be called a "half" adder?
+$$$
+	\begin{tikzpicture}
+		% Paths, nodes and wires:
+		\node[ieeestd and port] at (5.205, 5){};
+		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.59cm] at (2.571, 3.688){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (2.259, 4){A};
+		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.465cm] at (2.598, 2.964){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (2.286, 3.214){B};
+		\node[ieeestd xor port] at (5.205, 3.286){};
+		\node[jump crossing] at (3.854, 3.571){};
+		\draw (3.994, 3.571) -- (4.123, 3.566);
+		\draw (4.123, 3.006) -- (3, 3);
+		\draw (3.714, 3.571) -- (3, 3.571);
+		\draw (4.123, 4.72) -- (3.857, 4.714) -- (3.854, 3.711);
+		\draw (3.857, 3.429) -- (3.857, 3);
+		\draw (4.123, 5.28) -- (3.429, 5.286) -- (3.429, 3.571);
+		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.59cm] at (6.688, 5.027){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (6.375, 5.339){C};
+		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.59cm] at (6.688, 3.286){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (6.375, 3.598){D};
+	\end{tikzpicture}
+$$$
+
+### Full Adder
+
+What's special about a full adder?
+$$$
+\begin{tikzpicture}
+	% Paths, nodes and wires:
+	\node[american xor port] at (6, 5.571){};
+	\node[american xor port] at (7.815, 5.006){};
+	\node[american and port] at (7.714, 3.571){};
+	\node[jump crossing] at (4.286, 4.711){};
+	\node[jump crossing] at (3.717, 4.714){};
+	\node[jump crossing] at (3.711, 5.286){};
+	\draw (4.614, 5.851) -- (3, 5.857);
+	\draw (4.614, 5.291) -- (3.857, 5.286);
+	\draw (3.571, 5.286) -- (3, 5.286);
+	\draw (3.714, 5.429) -- (3.714, 5.857);
+	\draw (3.714, 5.143) -- (3.714, 4.857);
+	\draw (3.571, 4.714) -- (3, 4.714);
+	\draw (3.857, 4.714) -- (4.143, 4.714);
+	\node[jump crossing] at (6.143, 4.717){};
+	\draw (6.143, 5.571) -- (6.143, 4.857);
+	\draw (6.429, 5.286) -- (6.143, 5.286);
+	\draw (6.283, 4.717) -- (6.429, 4.726);
+	\draw (4.429, 4.714) -- (6.003, 4.717);
+	\draw (4.286, 4.857) -- (4.286, 5.286);
+	\node[american and port] at (7.714, 2.286){};
+	\draw (6.143, 4.571) -- (6.143, 3.857) -- (6.328, 3.851);
+	\draw (5.571, 4.714) -- (5.571, 3.286) -- (6.328, 3.291);
+	\draw (6.328, 2.006) -- (3.714, 2) -- (3.714, 4.571);
+	\draw (4.286, 4.571) -- (4.286, 2.571) -- (6.328, 2.566);
+	\node[american or port] at (9.417, 3){};
+	\draw (7.868, 3.571) -- (7.857, 3.286) -- (8.031, 3.28);
+	\draw (7.868, 2.286) -- (7.857, 2.714) -- (8.031, 2.72);
+	\draw (7.969, 5.006) -- (10, 5);
+	\draw (9.571, 3) -- (10, 3);
+	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (2.571, 6){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (2.286, 6.286){A};
+	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (2.571, 5.429){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (2.286, 5.714){B};
+	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (2.571, 4.714){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (2.286, 5){$\text{C}_{\text{in}}$};
+	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (10.429, 3){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (10.143, 3.286){$\text{C}_{\text{out}}$};
+	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (10.429, 5){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (10.143, 5.286){S};
+\end{tikzpicture}
+$$$
+
+### Summary
+
+- We can use binary to express numbers using ones and zeroes
+- That's pretty much the same as true and false
+- Now we can create logic circuits to add or multiply numbers
+
+### Group Work
+
+TODO
 
 ## Control Circuits
 
 ### Control Circuits
 
-OK, so we have circuits that can do logic. Now what?
+What else can we do with circuits?
 
 ### Multiplexers
 
@@ -544,128 +679,10 @@ $$$
 - What happens if we set S=1 and R=1 at the same time?
 
 
-% ### Group Exercises
-% TODO: this
-% group warmup in Circuitverse. Use the testbench
+### Summary
 
-## Arithmetic with Circuits
+TODO
 
-### Why bother with circuits over expressions?
+### Group Work
 
-Multiple outputs!
-
-### Arithmetic with Circuits
-	
-- Let's say A and B are a pair of one-bit binary numbers
-- Can we build a circuit to add them?
-- Let's start with a truth table
-	
-### Arithmetic with Circuits
-
-The four possible cases are:
-
-- `0b0 + 0b0 = 0b00`
-- `0b1 + 0b0 = 0b01`
-- `0b0 + 0b1 = 0b01`
-- `0b1 + 0b1 = 0b10`
-	
-Which we can write as a truth table:
-
-| A | B | C | D |
-|---|---|---|---|
-| 0 | 0 | 0 | 0 |
-| 1 | 0 | 1 | 0 |
-| 0 | 1 | 1 | 0 |
-| 1 | 1 | 0 | 1 |
-
-Where A and B are the input bits, C and D are the digits of the result
-
-### Arithmetic with Circuits
-
-The four possible cases are:
-	
-- `0b0 + 0b0 = 0b00`
-- `0b1 + 0b0 = 0b01`
-- `0b0 + 0b1 = 0b01`
-- `0b1 + 0b1 = 0b10`
-	
-Which we can write as a truth table:
-
-| A | B | C | D |
-|---|---|---|---|
-| 0 | 0 | 0 | 0 |
-| 1 | 0 | 1 | 0 |
-| 0 | 1 | 1 | 0 |
-| 1 | 1 | 0 | 1 |
-
-What is the logical expression for C? How about D?
-
-Let's draw the expression
-
-### The Half Adder
-
-Why might this be called a "half" adder?
-$$$
-	\begin{tikzpicture}
-		% Paths, nodes and wires:
-		\node[ieeestd and port] at (5.205, 5){};
-		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.59cm] at (2.571, 3.688){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (2.259, 4){A};
-		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.465cm] at (2.598, 2.964){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (2.286, 3.214){B};
-		\node[ieeestd xor port] at (5.205, 3.286){};
-		\node[jump crossing] at (3.854, 3.571){};
-		\draw (3.994, 3.571) -- (4.123, 3.566);
-		\draw (4.123, 3.006) -- (3, 3);
-		\draw (3.714, 3.571) -- (3, 3.571);
-		\draw (4.123, 4.72) -- (3.857, 4.714) -- (3.854, 3.711);
-		\draw (3.857, 3.429) -- (3.857, 3);
-		\draw (4.123, 5.28) -- (3.429, 5.286) -- (3.429, 3.571);
-		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.59cm] at (6.688, 5.027){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (6.375, 5.339){C};
-		\node[shape=rectangle, minimum width=0.59cm, minimum height=0.59cm] at (6.688, 3.286){} node[anchor=north west, align=left, text width=0.202cm, inner sep=6pt] at (6.375, 3.598){D};
-	\end{tikzpicture}
-$$$
-
-### Full Adder
-
-What's special about a full adder?
-$$$
-\begin{tikzpicture}
-	% Paths, nodes and wires:
-	\node[american xor port] at (6, 5.571){};
-	\node[american xor port] at (7.815, 5.006){};
-	\node[american and port] at (7.714, 3.571){};
-	\node[jump crossing] at (4.286, 4.711){};
-	\node[jump crossing] at (3.717, 4.714){};
-	\node[jump crossing] at (3.711, 5.286){};
-	\draw (4.614, 5.851) -- (3, 5.857);
-	\draw (4.614, 5.291) -- (3.857, 5.286);
-	\draw (3.571, 5.286) -- (3, 5.286);
-	\draw (3.714, 5.429) -- (3.714, 5.857);
-	\draw (3.714, 5.143) -- (3.714, 4.857);
-	\draw (3.571, 4.714) -- (3, 4.714);
-	\draw (3.857, 4.714) -- (4.143, 4.714);
-	\node[jump crossing] at (6.143, 4.717){};
-	\draw (6.143, 5.571) -- (6.143, 4.857);
-	\draw (6.429, 5.286) -- (6.143, 5.286);
-	\draw (6.283, 4.717) -- (6.429, 4.726);
-	\draw (4.429, 4.714) -- (6.003, 4.717);
-	\draw (4.286, 4.857) -- (4.286, 5.286);
-	\node[american and port] at (7.714, 2.286){};
-	\draw (6.143, 4.571) -- (6.143, 3.857) -- (6.328, 3.851);
-	\draw (5.571, 4.714) -- (5.571, 3.286) -- (6.328, 3.291);
-	\draw (6.328, 2.006) -- (3.714, 2) -- (3.714, 4.571);
-	\draw (4.286, 4.571) -- (4.286, 2.571) -- (6.328, 2.566);
-	\node[american or port] at (9.417, 3){};
-	\draw (7.868, 3.571) -- (7.857, 3.286) -- (8.031, 3.28);
-	\draw (7.868, 2.286) -- (7.857, 2.714) -- (8.031, 2.72);
-	\draw (7.969, 5.006) -- (10, 5);
-	\draw (9.571, 3) -- (10, 3);
-	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (2.571, 6){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (2.286, 6.286){A};
-	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (2.571, 5.429){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (2.286, 5.714){B};
-	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (2.571, 4.714){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (2.286, 5){$\text{C}_{\text{in}}$};
-	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (10.429, 3){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (10.143, 3.286){$\text{C}_{\text{out}}$};
-	\node[shape=rectangle, minimum width=0.536cm, minimum height=0.536cm] at (10.429, 5){} node[anchor=north west, align=left, text width=0.148cm, inner sep=6pt] at (10.143, 5.286){S};
-\end{tikzpicture}
-$$$
-
-% ### Group Exercises
-% TODO: group warmup in Circuitverse
+TODO

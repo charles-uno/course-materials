@@ -16,7 +16,6 @@
 
 ## Control Circuits
 
-
 TODO: latch image
 
 1. What is this circuit?
