@@ -22,7 +22,7 @@ For this chapter and Assembly next week, we'll be working in **GitHub Codespaces
 - You can open a terminal right inside VS Code
 - Everything you type in that terminal runs on that remote Linux machine, not your laptop
 
-## Filesystem \& Navigation
+## The Filesystem
 
 ### Anatomy of a Prompt
 
@@ -117,7 +117,7 @@ Open your GitHub Codespace terminal (do **not** use the VS Code file explorer si
 - Copy that file into a new folder called `found/` in your home directory (`~/found/`)
 - Check what `ls -l` shows for the file's permissions
 
-## Streams, Redirection \& Piping
+## Commands and Redirects
 
 ### The Unix Philosophy
 
@@ -215,7 +215,7 @@ Using the sample server log (`server.log`) in your Codespace, work with a partne
 - Save all lines containing `timeout` (case-insensitive) into a new file called `timeouts.txt`
 - Bonus: Which IP address or user appears most often in `ERROR` lines?
 
-## Variables, Exit Codes \& Loops
+## Control Flow
 
 ### Environment Variables
 

@@ -5,7 +5,7 @@ scores_on_h2: true
 
 *A short command reference is included at the end of this exam.*
 
-## Filesystem & Navigation
+## The Filesystem
 
 % TODO: review and refine exam problems
 Consider the directory tree below. Your current working directory (`pwd`) is `/home/jordan/src`.
@@ -32,7 +32,7 @@ Consider the directory tree below. Your current working directory (`pwd`) is `/h
    ```
 1. If you run `ls /home/jordan`, why does `.config` not appear? What flag would make it appear?
 
-## Streams, Redirection & Piping
+## Commands and Redirects
 
 % TODO: review and refine exam problems
 Suppose a file called `requests.log` contains the following 6 lines:
@@ -57,7 +57,7 @@ Suppose a file called `requests.log` contains the following 6 lines:
 1. Write a single command or pipeline that finds all lines in `requests.log` containing `GET` (and **not** `404`), and saves the result into a new file called `ok_gets.txt`.
 1. What is the difference between `>` and `>>`? Why does Linux keep `stderr` separate from `stdout`?
 
-## Variables, Exit Codes & Loops
+## Control Flow
 
 % TODO: review and refine exam problems
 1. You created a script named `check.sh` in your current directory and ran `chmod +x check.sh`.

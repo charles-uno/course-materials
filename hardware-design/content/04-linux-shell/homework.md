@@ -8,7 +8,7 @@ For the hands-on exercises in GitHub Codespaces, you are **encouraged** to use A
 
 **However:** the exam for this chapter is **pencil-and-paper**. For the "Trace by Hand" exercises below, work them out on paper *first* before checking your answers in the terminal. That practice is what prepares you for the test.
 
-# Filesystem & Navigation
+# The Filesystem
 
 Recommended reading: [The Missing Semester of Your CS Education, Lecture 1](https://missing.csail.mit.edu/2020/course-shell/) (first half) and Section 17.1 in [Dive Into Systems](https://diveintosystems.org/book/index.html) (TODO: verify reading)
 
@@ -53,7 +53,7 @@ Answer these **on paper first**:
    ```
 1. If you run `ls /home/sam`, will `.bashrc` appear in the output? Why or why not?
 
-# Streams, Redirection & Piping
+# Commands and Redirects
 
 Recommended reading: [The Missing Semester, Lecture 1](https://missing.csail.mit.edu/2020/course-shell/) (connecting programs / streams) and [The Linux Command Line](https://linuxcommand.org/tlcl.php) Chapter 6 ("Redirection") (TODO: verify reading)
 
@@ -92,7 +92,7 @@ Work out the exact output of each command **on paper first**:
 1. Write a pipeline that prints only the **first 2** lines of `events.txt` that contain `bob`.
 1. Explain the difference between `grep "ERROR" events.txt > out.txt` and `grep "ERROR" events.txt >> out.txt`.
 
-# Variables, Exit Codes & Loops
+# Control Flow
 
 Recommended reading: [The Missing Semester, Lecture 2](https://missing.csail.mit.edu/2020/shell-tools/) ("Shell Tools and Scripting") (TODO: verify reading)
 
