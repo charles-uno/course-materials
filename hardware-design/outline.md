@@ -32,11 +32,15 @@
 - Bonus: Performance & Resiliency
     - Single-slide blurbs on some advanced topics for possible projects. Prefetching, write-back caching, hardware compression, block-level deduplication, log-structured filesystem, memory interleaving, storage alignment, cosmic rays, hardware failure, power failure, journaling, ECC, CRC, Hamming codes, checksums, copy on write, mirroring, RAID, XOR parity
 ## Linux Shell
-- Intro: GUIs are nice! AI is super convenient! but sometimes you need to work with a system where that stuff is not available. You might be the one setting it up!
-- VM setup?
-- Shell commands?
-- Piping?
-- Conditionals and Loops?
+- Intro: GUIs and LLMs are incredible tools, but sometimes you have to work on a system where they aren't yet installed or integrated. Getting comfortable in GitHub Codespaces.
+- Filesystem & Navigation
+    - Anatomy of a prompt, directory tree, absolute vs relative paths, hidden files, basic permissions (`chmod +x`), common commands (`pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, `cat`, `less`, `man`)
+- Streams, Redirection & Piping
+    - Unix philosophy, `stdin`/`stdout`/`stderr`, redirects (`>`, `>>`, `<`, `2>`), pipes (`|`), common filters (`grep`, `wc`, `sort`, `uniq`, `head`, `tail`, `cut`)
+- Variables, Exit Codes & Loops
+    - Environment variables (`$HOME`, `$PATH`, why `./prog` needs `./`), exit codes (`$?`, `&&`, `||`), globbing (`*.txt`), shebang & simple shell scripts, `for` loops and basic conditionals
+- Remote Machines
+    - `ssh` (local vs remote execution, keys conceptually), `scp` and `rsync` (incremental syncing), archiving (`tar`/`gzip`), checking remote system state (`whoami`, `hostname`, `df`, `du`)
 ## Assembly Programming
 - Intro: remember von neuman arch
 - Basic operations
