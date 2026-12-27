@@ -1,5 +1,6 @@
 import os
 import pathlib
+import re
 import yaml
 
 
@@ -119,7 +120,7 @@ class DocElement:
         return Paragraph.get_with_leftovers(raw, **kwargs)
 
     def split_md_table_row(self, row: str) -> list[str]:
-        return [x.strip() for x in row.split("|")[1:-1]]
+        return [x.strip().replace(r"\|", "|") for x in re.split(r"(?<!\\)\|", row)[1:-1]]
 
 
 # ==========
@@ -213,6 +214,30 @@ class SectionBase(DocElement):
     def _title(self):
         return self._params["title"]
 
+    @staticmethod
+    def _escape_texttt(text: str) -> str:
+        replacements = {
+            "\\": r"\textbackslash{}",
+            "{": r"\{",
+            "}": r"\}",
+            "$": r"\$",
+            "&": r"\&",
+            "#": r"\#",
+            "_": r"\_",
+            "%": r"\%",
+            "~": r"\textasciitilde{}",
+            "^": r"\textasciicircum{}",
+        }
+        return "".join(replacements.get(ch, ch) for ch in text)
+
+    def _title_to_tex(self) -> str:
+        title = re.sub(
+            r"`([^`]+)`",
+            lambda m: r"\texttt{" + self._escape_texttt(m.group(1)) + "}",
+            self._title,
+        )
+        return re.sub(r"(?<!\\)&", r"\\&", title)
+
     @property
     def _is_beamer(self):
         return self._params["beamer"]
@@ -254,9 +279,9 @@ class Section(SectionBase):
 
     def to_tex(self) -> str:
         if self._is_beamer:
-            return "\n\\Section{" + self._title + "}\n" + self._children_to_tex()
+            return "\n\\Section{" + self._title_to_tex() + "}\n" + self._children_to_tex()
         else:
-            return "\n\\section{" + self._title + "}\n" + self._children_to_tex()
+            return "\n\\section{" + self._title_to_tex() + "}\n" + self._children_to_tex()
 
 
 class Subsection(SectionBase):
@@ -265,11 +290,11 @@ class Subsection(SectionBase):
 
     def to_tex(self) -> str:
         if self._is_beamer:
-            return "\n\\Subsection{" + self._title + "}\n" + self._children_to_tex()
+            return "\n\\Subsection{" + self._title_to_tex() + "}\n" + self._children_to_tex()
         elif self._params.get("scores_on_h2"):
-            return "\n\\scoredsubsection{" + self._title + "}\n" + self._children_to_tex()
+            return "\n\\scoredsubsection{" + self._title_to_tex() + "}\n" + self._children_to_tex()
         else:
-            return "\n\\subsection{" + self._title + "}\n" + self._children_to_tex()
+            return "\n\\subsection{" + self._title_to_tex() + "}\n" + self._children_to_tex()
 
 
 class Subsubsection(SectionBase):
@@ -278,11 +303,11 @@ class Subsubsection(SectionBase):
 
     def to_tex(self) -> str:
         if self._is_beamer and self.contains_code():
-            return "\\begin{frame}[fragile]{" + self._title + "}" + self._children_to_tex() + "\n\\end{frame}"
+            return "\\begin{frame}[fragile]{" + self._title_to_tex() + "}" + self._children_to_tex() + "\n\\end{frame}"
         elif self._is_beamer:
-            return "\\begin{frame}{" + self._title + "}" + self._children_to_tex() + "\n\\end{frame}"
+            return "\\begin{frame}{" + self._title_to_tex() + "}" + self._children_to_tex() + "\n\\end{frame}"
         else:
-            return "\n\\subsubsection{" + self._title + "}\n" + self._children_to_tex()
+            return "\n\\subsubsection{" + self._title_to_tex() + "}\n" + self._children_to_tex()
 
 
 # ==========
@@ -592,7 +617,11 @@ class InlineCode(InlineBase):
     _DELIM = "`"
 
     def to_tex(self) -> str:
-        return r"\verb|" + self._child_to_tex() + "|"
+        content = self._child_to_tex()
+        for delim in "|!+=@#~/:":
+            if delim not in content:
+                return rf"\verb{delim}{content}{delim}"
+        raise ParseFailure(f"no available \\verb delimiter for {content!r}")
 
     def to_html(self) -> str:
         return "<code>" + self._child_to_html() + "</code>"

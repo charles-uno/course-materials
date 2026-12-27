@@ -20,7 +20,7 @@ HW_PDFS     := $(addprefix artifacts/,$(addsuffix -homework.pdf,$(HW_CHAPTERS)))
 
 EXAM1_IMPORTS := \
 	content/01-data-representation/exam.gen.tex \
-	content/02-logic-representation/exam.gen.tex \
+	content/02-logic-circuits/exam.gen.tex \
 	content/03-computer-architecture/exam.gen.tex
 
 EXAM2_IMPORTS := \
