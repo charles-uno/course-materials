@@ -10,11 +10,13 @@ PDFs are built automatically using GitHub Actions. Check out the `Actions` tab u
 
 ## Repo Summary
 
-- `syllabus` - The syllabus. Information about curriculum, grading, policies, etc
-- `chapters` - This holds most of the actual content! Each chapter contains slides, homework, and a quiz
-- `project` - Document explaining the final project for the course
-- `final` - The final exam. Also some tooling to generate personalized exams for each student based on what they've already demonstrated
-- `build` - Templates and scripts for building our Markdown source files into PDFs via LaTeX
+- `content` -- Markdown source files for the course syllabus, slides, homework, etc
+- `scripts` -- Scripts (mostly Python) for converting Markdown content over to LaTeX
+- `templates` -- LaTeX templates for importing the converted content
+- `code` -- Source code for assignments. Little programs to get a handle on stack vs heap assignments, caching, multithreading, etc
+- `Makefile` -- Recipes and instructions for running all the builds
+- `outline.md` -- Course outline for reference and validation
+- `vars.yaml` -- Course title, authors, due dates, etc. Easier to keep this stuff here rather than edit many files every semester
 
 ## Building Locally
 
@@ -24,38 +26,15 @@ Typesetting is done via LaTeX. Source code for LaTeX is pretty ugly, so much of 
 - Python 3, plus the packages in `build/requirements.txt`
 - Make
 
-These requirements are for Mac OS. Linux is probably pretty much the same. If you need it to run on Windows, I'll bet an AI bot can figure it out
+These requirements are for Mac OS. Linux is probably pretty much the same. If you need it to run on Windows, I'll bet an LLM can figure it out
+
+# TODO
+
+- Figure out how to create tagged PDFs for accessibility
+- Switch from `word` to `long` in the Assembly examples? This would avoid weirdness around 64-bit comparisons on 32-bit values
+- Handle block quotes in md2tex
+- Formalize group work structure. Each group has a captain/speaker? Can volunteer or choose randomly. Mix it up over time. Speaker does *not* lead discussion, *does* escalate questions to the prof when stuck, *does* present to the class.
+
+# Shout-Outs
 
 Circuit diagrams created using [this tool](https://www.circuit2tikz.tf.fau.de/designer/)
-
-# TODO - Curriculum
-
-Add dedicated DISCUSSION slides. not just a question in the middle of a list
-
-Add BOARD WORK slides. Ideally one per section. Dedicated group work
-
-TODO: add stretch goals to the homework? Stuff that is hard! many students will not be able to do it! we don't expect everyone to get it right. not worth that many points. it's like giving your tiger a frozen pumpkin full of hamburger meat. enrichment
-
-Switch from `word` to `long`? Some weirdness around 64-bit comparisons on 32-bit values
-
-circuitverse - clarify that the button is a different type of input
-add screenshots to help with testbench setup
-
-# TODO - Repo
-
-md2tex pending updates:
-- handle block quotes
-
-Handle repo-level `header.yaml`. Same pattern as the directory-level one. Just author and course title I guess
-
-Figure out how to create tagged PDFs for accessibility
-
-
-
-each group has a captain/speaker/??
-
-- can volunteer or choose randomly. try to mix it up
-- the speaker *does not* lead discussion while working
-- the speaker *does* escalate questions to the prof when thr group is stuck
-- the speaker *does* present the group's work to the class
-
