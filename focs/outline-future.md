@@ -12,7 +12,7 @@
 - Logic Gates
     - Truth tables, boolean logic, operators, functional completeness
 - Math Circuits
-    - Addition, multiplication, comparison
+    - Addition, multiplication, comparison, two's complement negation
 - Control Circuits
     - Multiplexer, latch
 

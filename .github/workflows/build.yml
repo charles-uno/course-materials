@@ -11,7 +11,7 @@ jobs:
         uses: xu-cheng/texlive-action@v3
         with:
           run: |
-            cd hardware-design
+            cd focs
             apk add --no-cache python3 py3-pip make yaml-dev gcc musl-dev python3-dev
             pip3 install -r scripts/requirements.txt --break-system-packages
             make
@@ -20,4 +20,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: built-pdfs
-          path: "hardware-design/artifacts/*.pdf"
+          path: "focs/artifacts/*.pdf"
