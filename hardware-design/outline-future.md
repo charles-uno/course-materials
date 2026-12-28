@@ -1,56 +1,91 @@
+## 1. Data Representation
+- Positive Integers
+    - Decimal, binary, conversions, arithmetic, overflow, hexadecimal
+- Negative Integers
+    - Two's complement, subtraction
+- Non-Integer Data
+    - Fixed point, floating point, precision vs magnitude, representation errors
+    - ASCII and Unicode, color, images, sound, serialized data (HTML, JSON)
+- Data Transformation
+    - Compression (lossy vs lossless), encryption, hashing, checksums
 
-I'm teaching an undergraduate computer science class called "Fundamentals of Computer Networks". Tentative outline: 
+## 2. Logic Circuits
+- Logic Gates
+    - Truth tables, boolean logic, operators, functional completeness
+- Math Circuits
+    - Addition, multiplication, comparison
+- Control Circuits
+    - Multiplexer, latch
 
-1. Data Representation
-    - Positive Integers
-    - Negative Integers
-    - Non-Integer Data
-    - Data Transformation
-2. Logic Circuits
-    - Logic Gates
-    - Math Circuits
-    - Control Circuits
-3. Breadboards
-    - Resistors
-    - Capacitors
-    - Transistors
-    - Gates
-4. Computer Architecture
-    - Von Neumann Architecture
-    - Storage Hierarchy
-    - The Execution cycle
-    - Instruction-Level Parallelism
-    - Bonus: Performance & Resiliency
-5. Linux Shell
-    - ???
-    - still working on this one
-6. Assembly Programming
-    - Basic operations
-    - Loading and storing data
-    - Printf and scanf
-    - Automated testing
-7. Control Flow
-    - Conditionals
-    - Loops
-    - Functions
-    - Stack frames
-8. OS Concepts
-    - The Kernel
-    - Processes
-    - Concurrency
-    - Parallelism
-9. Networking
-    - Intro: what is a router? Also other hardware
-    - Application Layer
-    - Transport Layer
-    - Internet Layer
-    - Link Layer
+## 3. Breadboards
+- Resistors
+    - Water analogy, series, parallel, LED brightness
+- Capacitors
+    - Water analogy, low-pass and high-pass filters
+- Transistors
+    - Water analogy, building logic gates
+- Gates
+    - Wiring logic circuits on a breadboard
 
-This is a lot of stuff! We don't get super deep. We just want to give students a taste of these concepts so they have something to build on as they explore deeper.
+## 4. Computer Architecture
+- Von Neumann Architecture
+    - CPU, ALU, registers, memory, busses, IO
+- Storage Hierarchy
+    - Caching, temporal & spatial locality, SRAM, DRAM, SSDs, HDDs
+- The Execution Cycle
+    - Fetch, decode, execute, write, clock-driven execution
+- Instruction-Level Parallelism
+    - Pipelining, hazards, branch prediction, superscalar, SIMD
+- Bonus: Performance & Resiliency
+    - Prefetching, write-back caching, ECC, RAID, journaling, copy-on-write, failure modes
 
-I'd like to add two topics: virtualization and system design. Open to adding them as sections within an existing chapter or as new chapters.
+## 5. Linux Shell
+- Intro: GUIs and LLMs are incredible tools, but sometimes you have to work on a system where they aren't yet installed or integrated. Getting comfortable in GitHub Codespaces.
+- Filesystem & Navigation
+    - Anatomy of a prompt, directory tree, absolute vs relative paths, hidden files, basic permissions (`chmod +x`), common commands (`pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, `cat`, `less`, `man`)
+- Streams, Redirection & Piping
+    - Unix philosophy, `stdin`/`stdout`/`stderr`, redirects (`>`, `>>`, `<`, `2>`), pipes (`|`), common filters (`grep`, `wc`, `sort`, `uniq`, `head`, `tail`, `cut`)
+- Variables, Exit Codes & Loops
+    - Environment variables (`$HOME`, `$PATH`, why `./prog` needs `./`), exit codes (`$?`, `&&`, `||`), globbing (`*.txt`), shebang & simple shell scripts, `for` loops and basic conditionals
+- Remote Machines
+    - `ssh` (local vs remote execution, keys conceptually), `scp` and `rsync` (incremental syncing), archiving (`tar`/`gzip`), checking remote system state (`whoami`, `hostname`, `df`, `du`)
 
-Due to the calendar, we need to keep exactly nine chapters with about four sections each. So if we want to add a new chapter, we'd need to remove an existing one. I could see squishing Assembly Programming and Control Flow into a single chapter. Writing code is mostly handled by LLMs these days, and that part is less interesting when it's hands-off. I don't see any other obvious cuts. 
+## 6. Assembly & Program Execution
+- Basic Operations & Registers
+    - Von Neumann callback, reading assembly, ALU ops (`ADD`, `SUB`, `AND`, `MUL`, `LSL`)
+- Memory & Data
+    - Stack vs heap, loading and storing (`LDR`, `STR`), `printf` and `scanf`
+- Control Flow
+    - Conditionals, comparisons, branches, loops
+- Functions & Stack Frames
+    - Calling conventions (`BL`, `RET`), stack frames, automated testing
 
-Could you suggest a few different ways forward? Does it make sense to fold the new topics into existing chapters? What would it look like to flesh them out? 
+## 7. OS Concepts
+- The Kernel & Virtual Memory
+    - Booting, kernel vs user space, system calls, virtual memory intuition
+- Processes
+    - Process lifecycle, scheduling, isolation
+- Concurrency & Parallelism
+    - Threads, shared state, race conditions, locks, multi-core execution
+- Virtualization & Containers
+    - Virtual machines & hypervisors vs containers (namespaces/cgroups), Docker hands-on (pulling back the curtain on GitHub Codespaces)
 
+## 8. Networking
+- Network Hardware & Topology
+    - What is a router? Switches, NICs, packets, LAN vs WAN
+- Link & Internet Layers
+    - MAC addresses, IP addresses, routing, subnetting intuition
+- Transport Layer
+    - TCP vs UDP, ports, reliability, congestion
+- Application Layer
+    - DNS, HTTP, TLS, how apps talk over sockets
+
+## 9. System Design
+- Scaling & Load Balancing
+    - Clients, servers, APIs, vertical vs horizontal scaling, stateless services, load balancers
+- Storage & Caching at Scale
+    - Databases, replication, sharding, caches & CDNs (callback to Storage Hierarchy)
+- Reliability & Asynchrony
+    - Message queues, retries, redundancy, fault tolerance, single points of failure
+- Case Study: Anatomy of a Request
+    - Tracing a real web application end-to-end from bits to packets to distributed services
