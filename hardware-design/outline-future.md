@@ -1,7 +1,6 @@
-## 1. Data Representation
-- Positive Integers
+## Data Representation
+- Integers
     - Decimal, binary, conversions, arithmetic, overflow, hexadecimal
-- Negative Integers
     - Two's complement, subtraction
 - Non-Integer Data
     - Fixed point, floating point, precision vs magnitude, representation errors
@@ -9,7 +8,7 @@
 - Data Transformation
     - Compression (lossy vs lossless), encryption, hashing, checksums
 
-## 2. Logic Circuits
+## Logic Circuits
 - Logic Gates
     - Truth tables, boolean logic, operators, functional completeness
 - Math Circuits
@@ -17,7 +16,7 @@
 - Control Circuits
     - Multiplexer, latch
 
-## 3. Breadboards
+## Breadboards
 - Resistors
     - Water analogy, series, parallel, LED brightness
 - Capacitors
@@ -27,7 +26,7 @@
 - Gates
     - Wiring logic circuits on a breadboard
 
-## 4. Computer Architecture
+## Computer Architecture
 - Von Neumann Architecture
     - CPU, ALU, registers, memory, busses, IO
 - Storage Hierarchy
@@ -39,8 +38,7 @@
 - Bonus: Performance & Resiliency
     - Prefetching, write-back caching, ECC, RAID, journaling, copy-on-write, failure modes
 
-## 5. Linux Shell
-- Intro: GUIs and LLMs are incredible tools, but sometimes you have to work on a system where they aren't yet installed or integrated. Getting comfortable in GitHub Codespaces.
+## Linux Shell
 - Filesystem & Navigation
     - Anatomy of a prompt, directory tree, absolute vs relative paths, hidden files, basic permissions (`chmod +x`), common commands (`pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, `cat`, `less`, `man`)
 - Streams, Redirection & Piping
@@ -50,7 +48,7 @@
 - Remote Machines
     - `ssh` (local vs remote execution, keys conceptually), `scp` and `rsync` (incremental syncing), archiving (`tar`/`gzip`), checking remote system state (`whoami`, `hostname`, `df`, `du`)
 
-## 6. Assembly & Program Execution
+## Assembly Programming
 - Basic Operations & Registers
     - Von Neumann callback, reading assembly, ALU ops (`ADD`, `SUB`, `AND`, `MUL`, `LSL`)
 - Memory & Data
@@ -60,7 +58,7 @@
 - Functions & Stack Frames
     - Calling conventions (`BL`, `RET`), stack frames, automated testing
 
-## 7. OS Concepts
+## OS Concepts
 - The Kernel & Virtual Memory
     - Booting, kernel vs user space, system calls, virtual memory intuition
 - Processes
@@ -70,7 +68,7 @@
 - Virtualization & Containers
     - Virtual machines & hypervisors vs containers (namespaces/cgroups), Docker hands-on (pulling back the curtain on GitHub Codespaces)
 
-## 8. Networking
+## Networking
 - Network Hardware & Topology
     - What is a router? Switches, NICs, packets, LAN vs WAN
 - Link & Internet Layers
@@ -80,7 +78,7 @@
 - Application Layer
     - DNS, HTTP, TLS, how apps talk over sockets
 
-## 9. System Design
+## System Design
 - Scaling & Load Balancing
     - Clients, servers, APIs, vertical vs horizontal scaling, stateless services, load balancers
 - Storage & Caching at Scale
