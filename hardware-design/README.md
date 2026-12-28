@@ -1,6 +1,6 @@
-# Hardware Design (CSCI 241)
+# CSCI 241 -- Foundations of Computer Systems
 
-Course materials by Charles Fyfe. Adapted in part from materials by Melissa Lynn
+Course materials by Charles Fyfe. Adapted in part from materials by Melissa Lynn. This course was formerly called Hardware Design
 
 Course listing [here](https://catalog.stolaf.edu/academic-programs/computer-science)
 
@@ -12,7 +12,7 @@ PDFs are built automatically using GitHub Actions. Check out the `Actions` tab u
 
 - `content` -- Markdown source files for the course syllabus, slides, homework, etc
 - `scripts` -- Scripts (mostly Python) for converting Markdown content over to LaTeX
-- `templates` -- LaTeX templates for importing the converted content
+- `templates` -- LaTeX templates. Import the raw content and apply formatting
 - `code` -- Source code for assignments. Little programs to get a handle on stack vs heap assignments, caching, multithreading, etc
 - `Makefile` -- Recipes and instructions for running all the builds
 - `outline.md` -- Course outline for reference and validation
