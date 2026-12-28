@@ -678,10 +678,11 @@ $$$
 - Why might this behavior be useful?
 - What happens if we set S=1 and R=1 at the same time?
 
-
 ### Summary
 
-TODO
+- Circuits can be used to do more than math!
+- Multiplexers choose which code path moves forward
+- Latches store information
 
 ### Group Work
 
