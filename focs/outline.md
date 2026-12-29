@@ -22,7 +22,7 @@
     - Charge traps. SSDs. Write endurance. Write by page (~kB), erase by block (~MB)
     - Magnetic domains. HDD. Write by sector (~kB)
 - The Execution cycle
-    - Fetch, decode, execute, write, clock-driven execution
+    - Fetch, decode, execute, write. Clock-driven execution
 - Instruction-Level Parallelism
     - Pipelining, data hazard, register renaming, control hazard, branch prediction, eager execution, superpipelining, superscalar execution, VLIW, SIMD
 - Bonus: Performance & Resiliency
@@ -30,8 +30,9 @@
 ## Linux Shell
 - The Filesystem
     - Anatomy of a prompt, directory tree, absolute vs relative paths, chmod, pwd, ls, cd, mkdir, cp, mv, rm, cat
-- Commands and Redirects
-    - Unix philosophy, globbing, `stdin`/`stdout`/`stderr`, redirects (`>`, `>>`, `<`, `2>`), pipes (`|`), common filters (`grep`, `wc`, `sort`, `uniq`, `head`, `tail`, `cut`)
+    - Globbing
+- Streams and Redirects
+    - Unix philosophy, `stdin`/`stdout`/`stderr`, redirects (`>`, `>>`, `<`, `2>`), pipes (`|`), common filters (`grep`, `wc`, `sort`, `uniq`, `head`, `tail`, `cut`)
 - Control Flow
     - Environment variables (`$HOME`, `$PATH`, why `./prog` needs `./`), exit codes (`$?`, `&&`, `||`), shebang & simple shell scripts, `for` loops and basic conditionals
 - Remote Machines
@@ -52,10 +53,10 @@
     - (`BL`, `RET`)
     - Stack frames
 ## OS Concepts
-- Booting
-- Processes
-- Concurrency
-- Parallelism
+- The OS Kernel
+- Process Life Cycle
+- Concurrency & Parallelism
+- Virtualization
 ## Breadboards
 - Resistors
     - Water analogy, series, parallel
