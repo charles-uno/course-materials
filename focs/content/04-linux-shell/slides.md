@@ -3,6 +3,19 @@ beamer: true
 
 # Linux Shell
 
+
+
+
+% ## files and directories
+% metadata: name, size, type, timestamp
+% permissions
+% directories
+% journaling
+% allocation. contiguous, linked, indexed
+
+
+
+
 ### Why Learn the Command Line?
 
 GUIs and LLMs are incredible tools. Most of the time, you should use them!

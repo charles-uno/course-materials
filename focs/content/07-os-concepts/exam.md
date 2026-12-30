@@ -3,6 +3,26 @@
 
 # OS Concepts
 
+
+## Booting \& the Kernel
+
+TODO
+
+## Process Life Cycle
+
+TODO
+
+## Parallelism
+
+TODO
+
+## Virtualization
+
+TODO
+
+
+
+
 % - why make multiple cores rather than just make the CPU clock faster?
 % - Your Raspberry Pi has four cores. What does this mean? Describe two examples where a multi-core machine might be better than a single-core machine
 

@@ -53,9 +53,9 @@
     - (`BL`, `RET`)
     - Stack frames
 ## OS Concepts
-- The OS Kernel
+- Booting & the Kernel
 - Process Life Cycle
-- Concurrency & Parallelism
+- Parallelism
 - Virtualization
 ## Breadboards
 - Resistors

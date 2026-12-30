@@ -9,6 +9,8 @@ beamer: true
 - How do we boot the machine so we can run the program in the first place?
 - And how does the machine handle background stuff while the program runs?
 
+## Booting \& the Kernel
+
 ### First Things First
 
 The operating system is special software sits between applications and hardware (and allows them to communicate with one another)
@@ -23,8 +25,6 @@ Big picture:
 - The OS manages applications while they run. Scheduling, cleanup
 - The OS allows applications to access hardware. SSD, mouse, keyboard, network, etc
 - The OS also usually provides a GUI (graphical user interface)
-
-## Booting
 
 ### Booting
 
@@ -55,14 +55,6 @@ The boot loader is not technically part of the OS. But it's doing similar work:
 - Interfacing with hardware
 - Loading process instructions to memory
 - Initializing the CPU
-
-% ### Summary
-% TODO: this
-
-% ### Exercises
-% TODO: this
-
-## The OS Kernel
 
 ### What does the OS do?
 
@@ -106,7 +98,7 @@ User mode:
 - *Only* the kernel is allowed to write data to disk
 - User applications are *not* allowed to write data to disk
 - Whenever an application wants to write to disk, it has to delegate that action to the kernel
-- It does so by making a **system call**
+- It does so by making a system call, which causes a *context shift*
 
 ### Interrupt-Driven Systems
 
@@ -137,9 +129,17 @@ What happens to the running process when the kernel takes over?
 
 - Save context from the current process: registers (including special registers), memory state
 - Loads context for the other process (the interrupt handler)
-- This is called **context switching**
+- This is called **mode switching**
 
-## Managing a Process
+### Summary
+
+TODO
+
+### Group Work
+
+TODO
+
+## Process Life Cycle
 
 ### OS Responsibilities (Again)
 
@@ -175,18 +175,6 @@ Initiating program execution:
 - One program cannot touch data belonging to another program
 - Virtual memory. OS can pretend to have more memory than is physically present
 
-### Heap and Stack
-
-The heap is a disorganized pool of memory available to the entire program:
-- Lots of space!
-- You have to "find" space before using it, and manually free it when done
-- Big files might be broken up, causing slower access
-
-The stack is structured:
-- Not as much space
-- Fast access (often cached)
-- Always build on top of the existing stack
-
 ### Forking
 
 Processes can create additional processes (called children). 
@@ -203,9 +191,12 @@ Processes can create additional processes (called children).
 
 - OS keeps track of process status
 - Exited processes get cleaned up
-- Blocked processes get sidelined (aka we use context switching to let the CPU work on something else)
+- Blocked processes get sidelined (so the CPU can work on something else)
 
-## Multiprogramming
+### Multiple Processes
+
+- We talked before about switching between kernel mode and user mode within a process (mode switching)
+- It is similarly possible to switch between multiple programs (context switching)
 
 ### Multiple Programs
 
@@ -252,7 +243,6 @@ There are a few different scheduling strategies:
 
 ![concurrent processing](images/multicore1)
 
-
 ### Concurrency within a Program
 
 Your music app might do something like this:
@@ -269,7 +259,11 @@ This tells the machine that it's safe to jump back and forth between these tasks
 
 ### Summary
 
-TODO: this
+TODO
+
+### Group Work
+
+TODO
 
 ## Parallelism
 
@@ -348,27 +342,39 @@ Sometimes threads and processes can step on each others' toes:
 - Deadlock. Two processes, each waiting for the other to release a locked resource
 - Race conditions. Two threads both set `x = x + 1` at the same time
 
-% one thread/process per core? not necessarily. hyperthreading, concurrency
+### Limits to Parallelism
 
+- Starting point: one thread/process per core
+- In practice, we can do better
+- Processes sometimes have to wait (for a network reply, for data from disk, for user input)
 
+### Summary
 
-% GPUs -- we talked about these for instruction-level parallelism
+TODO
 
+### Group Work
 
+TODO
 
+## Virtualization
 
-% ## files and directories
-% metadata: name, size, type, timestamp
-% permissions
-% directories
-% journaling
-% allocation. contiguous, linked, indexed
+### VMs
+
+TODO
+
+### Containers
+
+TODO
+
+### Summary
+
+TODO
+
+### Group Work
+
+TODO
 
 % meltdown attack
 
 % sleepy hello
 
-% stack management with multiple functions
-% - one function calls multiple others serially. stack goes down and back up, reusing the same space
-% - concurrent/async. stack frame gets chucked on the heap (double check this)
-% - multithreading. each thread gets its own stack

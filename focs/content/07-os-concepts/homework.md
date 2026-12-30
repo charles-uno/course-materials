@@ -3,27 +3,26 @@
 
 # OS Concepts
 
-## Booting
+## Booting \& the Kernel
 
 Recommended reading: section 13.1 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
 
 TODO
 
-## Processes
+## Process Life Cycle
 
-Recommended reading: sections 13.2 and 13.3 from [Dive Into Systems](https://diveintosystems.org/book/index.html). Don't worry about 13.2.1; we'll come back to that
-
-TODO
-
-## Concurrency
-
-Recommended reading: section 13.2.1 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+Recommended reading: section 13.2 from [Dive Into Systems](https://diveintosystems.org/book/index.html). Don't worry about 13.2.1; we'll come back to that
 
 TODO
 
 ## Parallelism
 
 Recommended reading: sections 14.1 through 14.5 from [Dive Into Systems](https://diveintosystems.org/book/index.html)
+
+TODO
+
+
+## Virtualization
 
 TODO
 
