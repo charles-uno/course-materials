@@ -24,6 +24,4 @@ scores_on_h2: true
 TODO
 
 
-
-
 ![ascii table](images/ascii-table.png)
