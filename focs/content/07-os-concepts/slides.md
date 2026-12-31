@@ -342,7 +342,7 @@ Sometimes threads and processes can step on each others' toes:
 - Deadlock. Two processes, each waiting for the other to release a locked resource
 - Race conditions. Two threads both set `x = x + 1` at the same time
 
-### Limits to Parallelism
+### How Parallel Can We Be?
 
 - Starting point: one thread/process per core
 - In practice, we can do better
