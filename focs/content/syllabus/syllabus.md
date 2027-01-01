@@ -109,9 +109,22 @@ Plagiarism is a serious academic offense. Hand in your own work. Give credit app
 
 Work that violates this policy will typically receive no credit. In especially serious cases the penalty can be an F in the course.
 
+## AI Use Disclosure
+
+I frequently use AI while creating content for this course. In particular, I use it for:
+
+- Brainstorming how to organize topics
+- Finding third-party resources online
+- Writing build scripts and makefile recipes
+- LaTeX formatting for slides and docs
+
+I am the source of creativity, curiosity, and judgment. I use AI as a tool of mechanical follow-through. 
+
 ## AI Usage Policy
 
 AI is very good at answering questions about computer science. You are welcome to use it as a study aid. Please do not use AI as an answer machine, as doing so will sabotage your own learning.
+
+You will not have access to AI on the exams. Exams account for the large majority of your grade. 
 
 I am happy to discuss further. Please feel free to reach out by email or stop by my office.
 
