@@ -16,11 +16,12 @@ $$$
 
 Computers feel like magic. You type code (or maybe sentences) and the machine does complex things. But it's not magic. Computers are made of semiconductors, metal, and magnets. Three different kinds of rocks
 
-This course is about demystifying the machine and exploring how, fundamentally, computers do what they do. In particular, we'll explore:
+This course is about demystifying the machine and exploring how, fundamentally, computers do what they do. In particular:
 
 - How data is stored using ones and zeroes
 - How electrical signals perform math and logic
 - The boundary between software and hardware
+- Combining computers on a network
 
 The concepts from this course provide critical scaffolding for all sorts of advanced topics in computing. 
 
@@ -70,16 +71,29 @@ When I ask you to do math, it's not because I need your help with the calculatio
 - ARM Simulator: http://163.238.35.161/~zhangs/arm64simulator/
 - Circuitverse: https://circuitverse.org/simulator
 
-## Policies
+## LLM (AI) Use
 
-### LLM (AI) Use
+### LLM Use Disclosure
 
-- LLMs are very good at computer science
+I use LLMs (AI) while creating content for this course. In particular:
+
+- Brainstorming how to break down the material
+- Finding third-party resources online
+- Build scripts and makefile recipes
+- LaTeX formatting
+
+I am the source of creativity, curiosity, and judgment. I use LLMs for mechanical follow-through
+
+### LLM Use Expectations
+
+- LLMs are very good at writing code and answering questions about computer science
 - You are welcome to use LLMs as a study aid
 - Please do not use them as an answer machine. Doing so will sabotage your own learning
 - You will *not* have access to LLMs while taking tests
 
-### Everything Else 
+## Additional Policies
+
+### See the syllabus
 
 - Late work policy, disability accommodations, etc
 - Please look at the syllabus
