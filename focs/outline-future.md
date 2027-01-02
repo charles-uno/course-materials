@@ -22,14 +22,15 @@
 - Instruction-Level Parallelism
 
 ## Assembly Programming
-- Basic Operations & Registers
+- Basic Operations
     - Von Neumann callback, reading assembly, ALU ops (`ADD`, `SUB`, `AND`, `MUL`, `LSL`)
-- Memory & Data
-    - Stack vs heap, loading and storing (`LDR`, `STR`), `printf` and `scanf`
+    - Printing from global variables
+- Variables
+    - Loading and storing (`LDR`, `STR`), `printf` and `scanf`
 - Control Flow
     - Conditionals, comparisons, branches, loops
 - Functions & Stack Frames
-    - Calling conventions (`BL`, `RET`), stack frames, automated testing
+    - Calling conventions (`BL`, `RET`), stack vs heap, stack frames, automated testing
 
 ## OS Concepts
 - Booting & the Kernel
