@@ -30,16 +30,11 @@
 - Process Life Cycle
 - Parallelism
 - Virtualization
-
 ## Networking
-- Network Hardware & Topology
-    - What is a router? Switches, NICs, packets, LAN vs WAN
-- Link & Internet Layers
-    - MAC addresses, IP addresses, routing, subnetting intuition
-- Transport Layer
-    - TCP vs UDP, ports, reliability, congestion
 - Application Layer
-    - DNS, HTTP, TLS, how apps talk over sockets
+- Transport Layer
+- Internet Layer
+- Link Layer
 
 ## System Design
 - Scaling & Load Balancing
