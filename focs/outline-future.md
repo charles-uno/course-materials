@@ -35,13 +35,10 @@
 - Transport Layer
 - Internet Layer
 - Link Layer
-
 ## System Design
-- Scaling & Load Balancing
-    - Clients, servers, APIs, vertical vs horizontal scaling, stateless services, load balancers
-- Storage & Caching at Scale
-    - Databases, replication, sharding, caches & CDNs (callback to Storage Hierarchy)
+- Terminology & Tradeoffs
+- Scaling Compute
+- Scaling the Data
 - Reliability & Asynchrony
-    - Message queues, retries, redundancy, fault tolerance, single points of failure
-- Case Study: Anatomy of a Request
-    - Tracing a real web application end-to-end from bits to packets to distributed services
+
+
