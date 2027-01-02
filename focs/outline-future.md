@@ -1,52 +1,25 @@
 ## Data Representation
 - Integers
-    - Decimal, binary, conversions, arithmetic, overflow, hexadecimal
-    - Two's complement, subtraction
 - Non-Integer Data
-    - Fixed point, floating point, precision vs magnitude, representation errors
-    - ASCII and Unicode, color, images, sound, serialized data (HTML, JSON)
 - Data Transformation
-    - Compression (lossy vs lossless), encryption, hashing, checksums
-
 ## Logic Circuits
 - Logic Gates
-    - Truth tables, boolean logic, operators, functional completeness
 - Math Circuits
-    - Addition, multiplication, comparison, two's complement negation
 - Control Circuits
-    - Multiplexer, latch
-
 ## Breadboards
 - Resistors
-    - Water analogy, series, parallel, LED brightness
 - Capacitors
-    - Water analogy, low-pass and high-pass filters
-- Transistors
-    - Water analogy, building logic gates
-- Gates
-    - Wiring logic circuits on a breadboard
-
+- Transistors & Gates
+## Linux Shell
+- The Filesystem
+- Redirecting Output
+- Variables & Loops
+- Remote Machines
 ## Computer Architecture
 - Von Neumann Architecture
-    - CPU, ALU, registers, memory, busses, IO
 - Storage Hierarchy
-    - Caching, temporal & spatial locality, SRAM, DRAM, SSDs, HDDs
 - The Execution Cycle
-    - Fetch, decode, execute, write, clock-driven execution
 - Instruction-Level Parallelism
-    - Pipelining, hazards, branch prediction, superscalar, SIMD
-- Bonus: Performance & Resiliency
-    - Prefetching, write-back caching, ECC, RAID, journaling, copy-on-write, failure modes
-
-## Linux Shell
-- Filesystem & Navigation
-    - Anatomy of a prompt, directory tree, absolute vs relative paths, hidden files, basic permissions (`chmod +x`), common commands (`pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, `cat`, `less`, `man`)
-- Streams, Redirection & Piping
-    - Unix philosophy, `stdin`/`stdout`/`stderr`, redirects (`>`, `>>`, `<`, `2>`), pipes (`|`), common filters (`grep`, `wc`, `sort`, `uniq`, `head`, `tail`, `cut`)
-- Variables, Exit Codes & Loops
-    - Environment variables (`$HOME`, `$PATH`, why `./prog` needs `./`), exit codes (`$?`, `&&`, `||`), globbing (`*.txt`), shebang & simple shell scripts, `for` loops and basic conditionals
-- Remote Machines
-    - `ssh` (local vs remote execution, keys conceptually), `scp` and `rsync` (incremental syncing), archiving (`tar`/`gzip`), checking remote system state (`whoami`, `hostname`, `df`, `du`)
 
 ## Assembly Programming
 - Basic Operations & Registers
@@ -59,14 +32,10 @@
     - Calling conventions (`BL`, `RET`), stack frames, automated testing
 
 ## OS Concepts
-- The Kernel & Virtual Memory
-    - Booting, kernel vs user space, system calls, virtual memory intuition
-- Processes
-    - Process lifecycle, scheduling, isolation
-- Concurrency & Parallelism
-    - Threads, shared state, race conditions, locks, multi-core execution
-- Virtualization & Containers
-    - Virtual machines & hypervisors vs containers (namespaces/cgroups), Docker hands-on (pulling back the curtain on GitHub Codespaces)
+- Booting & the Kernel
+- Process Life Cycle
+- Parallelism
+- Virtualization
 
 ## Networking
 - Network Hardware & Topology

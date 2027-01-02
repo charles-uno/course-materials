@@ -3,6 +3,13 @@ beamer: true
 
 # Computer Architecture
 
+
+
+%- Bonus: Performance & Resiliency
+%    - Prefetching, write-back caching, ECC, RAID, journaling, copy-on-write, failure modes
+
+
+
 ## Von Neumann Architecture
 
 - What are the fundamental parts of a computer?

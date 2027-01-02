@@ -18,6 +18,17 @@ beamer: true
 
 
 
+%- Resistors
+%    - Water analogy, series, parallel, LED brightness
+%- Capacitors
+%    - Water analogy, low-pass and high-pass filters
+%- Transistors
+%    - Water analogy, building logic gates
+%- Gates
+%    - Wiring logic circuits on a breadboard
+
+
+
 % resistors in parallel and in series
 
 % need to talk about capacitors?
