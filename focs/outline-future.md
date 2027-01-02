@@ -20,18 +20,11 @@
 - Storage Hierarchy
 - The Execution Cycle
 - Instruction-Level Parallelism
-
 ## Assembly Programming
 - Basic Operations
-    - Von Neumann callback, reading assembly, ALU ops (`ADD`, `SUB`, `AND`, `MUL`, `LSL`)
-    - Printing from global variables
 - Variables
-    - Loading and storing (`LDR`, `STR`), `printf` and `scanf`
 - Control Flow
-    - Conditionals, comparisons, branches, loops
 - Functions & Stack Frames
-    - Calling conventions (`BL`, `RET`), stack vs heap, stack frames, automated testing
-
 ## OS Concepts
 - Booting & the Kernel
 - Process Life Cycle

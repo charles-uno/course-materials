@@ -3,6 +3,21 @@ beamer: true
 
 # Assembly Programming
 
+
+
+%- Basic Operations
+%    - Von Neumann callback, reading assembly, ALU ops (`ADD`, `SUB`, `AND`, `MUL`, `LSL`)
+%    - Printing from global variables
+%- Variables
+%    - Loading and storing (`LDR`, `STR`), `printf` and `scanf`
+%- Control Flow
+%    - Conditionals, comparisons, branches, loops
+%- Functions & Stack Frames
+%    - Calling conventions (`BL`, `RET`), stack vs heap, stack frames, automated testing
+
+
+
+
 TODO: talk about debugger annotation here! do not wait for stack frames
 
 ### Coding in Assembly
